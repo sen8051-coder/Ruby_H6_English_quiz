@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js; frame-src 'none'; object-src 'none'"><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><style data-host-theme="">:root { --background: #FFFFFF; --foreground: #0A0A0C; --primary: #2F75C3; --primary-foreground: #FFFFFF; --secondary: rgb(10 10 12 / 0.06); --secondary-foreground: #3F3F46; --muted: rgb(10 10 12 / 0.038); --muted-foreground: #71717A; --placeholder: #8E8E95; --sidebar: #FAFAFA; --sidebar-secondary: rgb(10 10 12 / 0.075); --sidebar-muted: rgb(10 10 12 / 0.042); --content: #FFFFFF; --card: #FFFFFF; --card-border: rgb(10 10 12 / 0.07); --border: rgb(10 10 12 / 0.06); --code-foreground: color-mix(in oklab, #3F3F46 65%, #2F75C3); --link: #1d588e; --success: #58983f; --warning: #ac830b; --error: #f05151; --chart-1: #1d4ed8; --chart-2: #b45309; --chart-3: #15803d; --chart-4: #7e22ce; --chart-5: #be123c; --chart-6: #0369a1; --accent: #2F75C3; --editor-font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; --font-size: 14px; --theme-type: light; } html, body { margin: 0; padding: 0; overflow: hidden; color-scheme: light; background-color: transparent; color: var(--foreground, inherit); font-family: var(--font-family, sans-serif); } html { font-size: 16px; } body { font-size: var(--font-size, 14px); } body :is(code, pre, kbd, samp), body .font-mono { font-family: var(--editor-font-family, ui-monospace, monospace); }</style><style>html, body { overflow: auto; }</style><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script></head><body>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>108課綱 國小三年級康軒英語（Wonder World 1）互動測驗卷</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, select, input {
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    button { cursor: pointer; }
+
+    /* Layout */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0 8px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-primary { background: #2563eb; color: #ffffff; }
+    .badge-soft { background: #e0ecff; color: #1d4ed8; }
+    h1 { margin: 4px 0 0; font-size: 18px; font-weight: 800; color: #0f172a; line-height: 1.3; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .speed-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      min-height: 32px;
+    }
+    .speed-btn.active { background: #2563eb; color: #ffffff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      min-height: 38px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-success { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+    .btn-success:hover { background: #15803d; }
+    .btn-soft { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .btn-soft:hover { background: #dbeafe; }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      transition: width 0.25s ease;
+    }
+
+    /* Main Content */
+    main { padding: 20px 0 40px; display: flex; flex-direction: column; gap: 20px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .download-banner {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 2px solid #16a34a;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .download-banner h2 { margin: 0; font-size: 15px; font-weight: 800; color: #14532d; }
+    .download-banner p { margin: 4px 0 0; font-size: 13px; color: #334155; }
+    .dl-status { font-size: 12px; font-weight: 700; color: #15803d; margin-top: 6px; }
+
+    .tip-box {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-left: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .warn-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #92400e;
+    }
+    .part-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .part-tag {
+      background: #1e40af;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .part-title { margin: 0; font-size: 17px; font-weight: 800; color: #0f172a; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .section-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; }
+    .section-head p { margin: 3px 0 0; font-size: 12px; color: #64748b; }
+
+    /* Question Items */
+    .q-list { display: flex; flex-direction: column; gap: 14px; }
+    .q-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .q-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .q-prompt { font-size: 14px; font-weight: 700; color: #1e293b; }
+    .q-sub { font-size: 13px; color: #64748b; }
+
+    /* Play Button */
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+    .play-btn:hover { background: #1d4ed8; }
+    .play-btn.playing {
+      background: #0ea5e9;
+      animation: pulsePlay 1s ease-in-out infinite;
+    }
+    @keyframes pulsePlay {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Script Box */
+    .script-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #3730a3;
+    }
+
+    /* Option Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-3-resp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) {
+      .grid-3-resp { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      h1 { font-size: 16px; }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .opt-btn.left { text-align: left; }
+    .opt-btn:hover { background: #f1f5f9; }
+    .opt-pic {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+    }
+    .selected {
+      border-color: #2563eb !important;
+      background: #eff6ff !important;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .correct {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
+    }
+    .wrong {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+    }
+
+    /* Picture Stage */
+    .pic-stage {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-md { width: 96px; height: 80px; display: block; margin: 0 auto; }
+    .svg-lg { width: 132px; height: 88px; display: block; margin: 0 auto; }
+    .svg-wide { width: 164px; height: 88px; display: block; margin: 0 auto; }
+    .svg-sm { width: 72px; height: 58px; display: block; }
+
+    /* Inputs & Selects */
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .text-input:focus, .num-select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    .num-select {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px;
+      text-align: center;
+    }
+
+    /* Unscramble */
+    .slot-box {
+      min-height: 50px;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tile-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .tile-btn.used { opacity: 0.3; cursor: not-allowed; }
+    .tile-picked {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 9px;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Feedback */
+    .fb {
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+    .fb-ok { color: #15803d; font-weight: 800; }
+    .fb-no { color: #b91c1c; font-weight: 800; }
+    .fb-exp { color: #475569; margin-top: 2px; }
+
+    /* Score Summary */
+    .score-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+      border: 2px solid #2563eb;
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .score-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .score-big { font-size: 42px; font-weight: 900; color: #2563eb; line-height: 1; }
+    .score-subgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .score-pill { background: #ffffff; border: 1px solid #dbeafe; border-radius: 12px; padding: 10px 14px; font-size: 12px; }
+    .score-pill strong { display: block; font-size: 16px; color: #0f172a; margin-top: 2px; }
+
+    /* Reading Passage */
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .gift-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .card, .q-item { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-inner">
+        <div>
+          <div class="badges">
+            <span class="badge badge-primary">108 課綱</span>
+            <span class="badge badge-soft">康軒 Wonder World 1（三上）</span>
+          </div>
+          <h1>國小三年級英語互動試題（聽力播放 × 看圖混合題）</h1>
+        </div>
+        <div class="controls no-print">
+          <button type="button" class="btn btn-soft" onclick="testAudio()">🔊 測試語音</button>
+          <div class="speed-group" role="group" aria-label="語速切換">
+            <button id="rateNormal" type="button" class="speed-btn active" onclick="setSpeechRate(0.92)">正常</button>
+            <button id="rateSlow" type="button" class="speed-btn" onclick="setSpeechRate(0.70)">慢速 0.7x</button>
+          </div>
+          <button id="toggleScriptBtn" type="button" class="btn" onclick="toggleScripts()">顯示聽力稿</button>
+          <button type="button" class="btn btn-primary" onclick="gradeExam()">交卷批改</button>
+        </div>
+      </div>
+      <div class="progress-row no-print">
+        <div class="progress-track"><div id="progressBar" class="progress-fill" style="width: 0%;"></div></div>
+        <span id="progressText">已作答 0 / 43 題</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Download Banner (automatically stripped from downloaded index.html) -->
+    
+
+    <div id="voiceBanner" class="warn-box hidden">
+      ⚠️ 此瀏覽器未支援語音朗讀，請點選右上角「顯示聽力稿」，由家長或老師協助唸題。
+    </div>
+
+    <section id="scoreSummary" class="score-card hidden">
+      <div class="score-top">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#64748b;">測驗成績報告</div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px;flex-wrap:wrap;">
+            <span id="totalScoreDisplay" class="score-big">0</span>
+            <span style="font-size:14px;color:#64748b;">/ 100 分</span>
+            <span id="scoreBadge" class="badge badge-soft"></span>
+          </div>
+          <p id="scoreComment" style="margin:6px 0 0;font-size:14px;color:#334155;"></p>
+        </div>
+        <div class="score-subgrid">
+          <div class="score-pill">聽力測驗（40分）<strong id="listeningScoreDisplay">0 / 40 分</strong></div>
+          <div class="score-pill">讀寫與看圖（60分）<strong id="rwScoreDisplay">0 / 60 分</strong></div>
+        </div>
+      </div>
+      <div class="no-print" style="margin-top:14px;padding-top:12px;border-top:1px solid #dbeafe;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" onclick="resetExam()">重新作答</button>
+        <button type="button" class="btn" onclick="window.print()">列印測驗卷</button>
+      </div>
+    </section>
+
+    <div class="tip-box">
+      <span>🎧 <strong>平板聽力提醒：</strong>請確認平板未開啟靜音，可先按右上角「🔊 測試語音」確認音量，再逐題點擊各題旁的<strong>「播放」</strong>按鈕作答。</span>
+    </div>
+
+    <div id="quizContainer" style="display:flex;flex-direction:column;gap:20px;"></div>
+
+    <div class="card no-print" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <span style="font-size:13px;color:#475569;">全部作答完成後點擊「交卷批改」，將立即計分並顯示逐題解答與解析。</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn" onclick="resetExam()">清空重寫</button>
+        <button type="button" class="btn btn-primary" onclick="gradeExam()">交卷批改並看解答</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 0. SELF-EXPORT / DOWNLOAD CLEAN PORTABLE index.html
+    // =========================================================================
+    function getCleanHtmlSource() {
+      const clone = document.documentElement.cloneNode(true);
+      const qc = clone.querySelector('#quizContainer');
+      if (qc) qc.innerHTML = '';
+      const summary = clone.querySelector('#scoreSummary');
+      if (summary) summary.classList.add('hidden');
+      const vb = clone.querySelector('#voiceBanner');
+      if (vb) vb.classList.add('hidden');
+      const pb = clone.querySelector('#progressBar');
+      if (pb) pb.style.width = '0%';
+      const pt = clone.querySelector('#progressText');
+      if (pt) pt.textContent = '已作答 0 / 43 題';
+      const tb = clone.querySelector('#toggleScriptBtn');
+      if (tb) tb.textContent = '顯示聽力稿';
+      const rn = clone.querySelector('#rateNormal');
+      if (rn) rn.classList.add('active');
+      const rs = clone.querySelector('#rateSlow');
+      if (rs) rs.classList.remove('active');
+      const dlBar = clone.querySelector('#downloadBanner');
+      if (dlBar) dlBar.remove();
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    function showDlStatus(msg) {
+      const el = document.getElementById('dlStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function downloadCleanHtml() {
+      try {
+        const html = getCleanHtmlSource();
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showDlStatus('✅ 已觸發下載 index.html！請到瀏覽器下載資料夾確認（若預覽環境阻擋下載，請改點右側「複製完整 HTML 碼」）。');
+      } catch (e) {
+        showDlStatus('⚠️ 無法直接觸發下載，請改點右側「複製完整 HTML 碼」貼上記事本另存為 index.html。');
+      }
+    }
+
+    function copyCleanHtml() {
+      const html = getCleanHtmlSource();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(html).then(() => {
+          showDlStatus('✅ 已複製完整 HTML 程式碼！請貼到記事本／文字編輯器並另存為 index.html（編碼選 UTF-8）。');
+        }).catch(() => fallbackCopy(html));
+      } else {
+        fallbackCopy(html);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showDlStatus('✅ 已複製完整 HTML 程式碼！請貼到記事本並另存為 index.html。');
+      } catch (e) {
+        showDlStatus('⚠️ 複製受限，請嘗試使用瀏覽器右上角下載或另存新檔功能。');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 1. INLINE SVG ILLUSTRATIONS (Zero external dependencies)
+    // =========================================================================
+    const SVG = {
+      cake(num, accent, cls = 'svg-md') {
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Birthday cake ${num}">
+          <rect x="20" y="54" width="80" height="30" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+          <path d="M20 62 Q30 70 40 62 Q50 70 60 62 Q70 70 80 62 Q90 70 100 62 L100 54 L20 54 Z" fill="${accent}" stroke="#92400E" stroke-width="2"/>
+          <rect x="54" y="28" width="12" height="26" rx="3" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+          <path d="M60 12 C66 20 66 26 60 28 C54 26 54 20 60 12 Z" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="60" cy="74" r="11" fill="#FFFFFF" stroke="#92400E" stroke-width="1.5"/>
+          <text x="60" y="79" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">${num}</text>
+        </svg>`;
+      },
+      face(mood, cls = 'svg-md') {
+        const bg = mood === 'happy' ? '#FDE047' : mood === 'angry' ? '#FCA5A5' : '#93C5FD';
+        const stroke = mood === 'happy' ? '#A16207' : mood === 'angry' ? '#991B1B' : '#1E40AF';
+        const eyes = `<circle cx="44" cy="40" r="4.5" fill="#1E293B"/><circle cx="76" cy="40" r="4.5" fill="#1E293B"/>`;
+        let brows = '', mouth = '', extra = '';
+        if (mood === 'happy') {
+          mouth = `<path d="M40 56 Q60 74 80 56" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>`;
+          extra = `<circle cx="34" cy="52" r="5" fill="#FB7185" opacity="0.5"/><circle cx="86" cy="52" r="5" fill="#FB7185" opacity="0.5"/>`;
+        } else if (mood === 'angry') {
+          brows = `<line x1="34" y1="28" x2="52" y2="36" stroke="#7F1D1D" stroke-width="3.5" stroke-linecap="round"/><line x1="86" y1="28" x2="68" y2="36" stroke="#7F1D1D" stroke-width="3.5" stroke-linecap="round"/>`;
+          mouth = `<path d="M42 66 Q60 54 78 66" fill="none" stroke="#7F1D1D" stroke-width="3.5" stroke-linecap="round"/>`;
+        } else {
+          brows = `<line x1="36" y1="34" x2="50" y2="29" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/><line x1="84" y1="34" x2="70" y2="29" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>`;
+          mouth = `<path d="M44 66 Q60 56 76 66" fill="none" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/>`;
+          extra = `<path d="M78 48 C82 54 82 59 78 60 C74 59 74 54 78 48 Z" fill="#3B82F6"/>`;
+        }
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="${mood} face">
+          <circle cx="60" cy="48" r="36" fill="${bg}" stroke="${stroke}" stroke-width="3"/>
+          ${brows}${eyes}${mouth}${extra}
+        </svg>`;
+      },
+      kite(colorHex, strokeHex, label, cls = 'svg-md') {
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="${label} kite">
+          <path d="M60 66 Q72 78 62 86 Q52 92 78 92" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="60,8 92,38 60,68 28,38" fill="${colorHex}" stroke="${strokeHex}" stroke-width="2.5"/>
+          <line x1="60" y1="8" x2="60" y2="68" stroke="${strokeHex}" stroke-width="1.8"/>
+          <line x1="28" y1="38" x2="92" y2="38" stroke="${strokeHex}" stroke-width="1.8"/>
+          <polygon points="62,76 70,73 68,81" fill="${colorHex}" stroke="${strokeHex}" stroke-width="1.2"/>
+        </svg>`;
+      },
+      robot(bodyColor = '#60A5FA', strokeColor = '#1E3A8A', cls = 'svg-md') {
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Robot">
+          <line x1="60" y1="8" x2="60" y2="18" stroke="${strokeColor}" stroke-width="2.5"/>
+          <circle cx="60" cy="7" r="4" fill="#F43F5E"/>
+          <rect x="38" y="18" width="44" height="26" rx="6" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="2.5"/>
+          <circle cx="50" cy="30" r="4" fill="#FEF08A" stroke="${strokeColor}" stroke-width="1.5"/>
+          <circle cx="70" cy="30" r="4" fill="#FEF08A" stroke="${strokeColor}" stroke-width="1.5"/>
+          <rect x="49" y="37" width="22" height="3.5" rx="1.5" fill="#FFFFFF"/>
+          <rect x="34" y="48" width="52" height="32" rx="6" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="2.5"/>
+          <rect x="46" y="56" width="28" height="14" rx="3" fill="#E0F2FE" stroke="${strokeColor}" stroke-width="1.5"/>
+          <circle cx="54" cy="63" r="3" fill="#EF4444"/><circle cx="66" cy="63" r="3" fill="#22C55E"/>
+          <rect x="20" y="52" width="12" height="22" rx="4" fill="#94A3B8" stroke="${strokeColor}" stroke-width="2"/>
+          <rect x="88" y="52" width="12" height="22" rx="4" fill="#94A3B8" stroke="${strokeColor}" stroke-width="2"/>
+          <rect x="42" y="80" width="12" height="12" rx="3" fill="#94A3B8" stroke="${strokeColor}" stroke-width="2"/>
+          <rect x="66" y="80" width="12" height="12" rx="3" fill="#94A3B8" stroke="${strokeColor}" stroke-width="2"/>
+        </svg>`;
+      },
+      yoyo(colorHex = '#EF4444', strokeHex = '#991B1B', cls = 'svg-md') {
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Yo-yo">
+          <path d="M60 8 Q78 24 60 44" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="4 2"/>
+          <circle cx="60" cy="8" r="5" fill="none" stroke="#64748B" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="28" fill="${colorHex}" stroke="${strokeHex}" stroke-width="3"/>
+          <circle cx="60" cy="60" r="14" fill="#FFFFFF" stroke="${strokeHex}" stroke-width="2"/>
+          <polygon points="60,50 63,57 70,57 64,61 66,68 60,64 54,68 56,61 50,57 57,57" fill="#FACC15" stroke="#CA8A04" stroke-width="1"/>
+        </svg>`;
+      },
+      doll(dressColor = '#F472B6', strokeColor = '#9D174D', cls = 'svg-md') {
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Doll">
+          <circle cx="38" cy="24" r="10" fill="#78350F"/>
+          <circle cx="82" cy="24" r="10" fill="#78350F"/>
+          <circle cx="60" cy="30" r="18" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
+          <path d="M42 26 Q60 10 78 26" fill="#78350F"/>
+          <circle cx="53" cy="30" r="2.5" fill="#1E293B"/>
+          <circle cx="67" cy="30" r="2.5" fill="#1E293B"/>
+          <path d="M54 37 Q60 42 66 37" fill="none" stroke="#BE123C" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="44,48 76,48 88,82 32,82" fill="${dressColor}" stroke="${strokeColor}" stroke-width="2.5"/>
+          <line x1="48" y1="82" x2="48" y2="92" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+          <line x1="72" y1="82" x2="72" y2="92" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+        </svg>`;
+      },
+      state(type, cls = 'svg-md') {
+        if (type === 'hungry') {
+          return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Hungry">
+            <circle cx="38" cy="56" r="22" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+            <circle cx="31" cy="52" r="2.5" fill="#1E293B"/><circle cx="45" cy="52" r="2.5" fill="#1E293B"/>
+            <ellipse cx="38" cy="65" rx="6" ry="4" fill="#EF4444"/>
+            <ellipse cx="84" cy="32" rx="26" ry="20" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+            <circle cx="62" cy="48" r="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+            <path d="M68 30 Q84 16 100 30 Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>
+            <rect x="68" y="30" width="32" height="5" rx="2" fill="#22C55E"/>
+            <rect x="68" y="35" width="32" height="6" rx="2" fill="#78350F"/>
+            <rect x="68" y="41" width="32" height="5" rx="2" fill="#F59E0B"/>
+          </svg>`;
+        }
+        if (type === 'thirsty') {
+          return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Thirsty">
+            <circle cx="38" cy="56" r="22" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+            <circle cx="31" cy="52" r="2.5" fill="#1E293B"/><circle cx="45" cy="52" r="2.5" fill="#1E293B"/>
+            <path d="M32 65 Q38 69 44 65" fill="none" stroke="#991B1B" stroke-width="2.5"/>
+            <ellipse cx="84" cy="32" rx="24" ry="20" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+            <circle cx="62" cy="48" r="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+            <polygon points="73,18 95,18 91,44 77,44" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/>
+            <line x1="75" y1="25" x2="93" y2="25" stroke="#E0F2FE" stroke-width="2"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Tired">
+          <circle cx="52" cy="56" r="24" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+          <path d="M40 52 Q45 56 50 52" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M56 52 Q61 56 66 52" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="52" cy="66" rx="5" ry="6" fill="#FB7185" stroke="#9F1239" stroke-width="1.5"/>
+          <text x="80" y="34" font-size="16" font-weight="800" fill="#6366F1">Z</text>
+          <text x="92" y="24" font-size="13" font-weight="800" fill="#818CF8">z</text>
+          <text x="102" y="16" font-size="12" font-weight="800" fill="#A5B4FC">z</text>
+        </svg>`;
+      },
+      ball(colorHex = '#3B82F6', strokeHex = '#1D4ED8', cls = 'svg-md') {
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Ball">
+          <circle cx="60" cy="48" r="32" fill="${colorHex}" stroke="${strokeHex}" stroke-width="3"/>
+          <path d="M36 28 Q60 48 36 68" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+          <path d="M84 28 Q60 48 84 68" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+          <line x1="60" y1="16" x2="60" y2="80" stroke="#FFFFFF" stroke-width="2.5" opacity="0.85"/>
+        </svg>`;
+      },
+      christmas(cls = 'svg-md') {
+        return `<svg viewBox="0 0 120 96" class="${cls}" aria-label="Christmas">
+          <rect x="54" y="74" width="12" height="14" fill="#78350F"/>
+          <polygon points="60,14 34,44 86,44" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+          <polygon points="60,30 28,60 92,60" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+          <polygon points="60,46 22,76 98,76" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+          <polygon points="60,6 63,13 70,13 64,17 66,24 60,20 54,24 56,17 50,13 57,13" fill="#FACC15" stroke="#CA8A04" stroke-width="1"/>
+          <circle cx="52" cy="46" r="4" fill="#EF4444"/><circle cx="70" cy="56" r="4" fill="#FACC15"/><circle cx="48" cy="66" r="4" fill="#3B82F6"/>
+        </svg>`;
+      },
+      car(colorHex = '#F472B6', strokeHex = '#9D174D') {
+        return `<svg viewBox="0 0 140 96" class="svg-lg" aria-label="Car">
+          <path d="M24 56 L36 32 L94 32 L110 56 Z" fill="${colorHex}" stroke="${strokeHex}" stroke-width="2.5"/>
+          <rect x="14" y="54" width="112" height="22" rx="8" fill="${colorHex}" stroke="${strokeHex}" stroke-width="2.5"/>
+          <polygon points="41,37 64,37 64,53 32,53" fill="#E0F2FE" stroke="${strokeHex}" stroke-width="1.8"/>
+          <polygon points="70,37 90,37 101,53 70,53" fill="#E0F2FE" stroke="${strokeHex}" stroke-width="1.8"/>
+          <circle cx="40" cy="76" r="11" fill="#1E293B"/><circle cx="40" cy="76" r="5" fill="#CBD5E1"/>
+          <circle cx="100" cy="76" r="11" fill="#1E293B"/><circle cx="100" cy="76" r="5" fill="#CBD5E1"/>
+          <rect x="116" y="60" width="8" height="6" rx="2" fill="#FEF08A"/>
+        </svg>`;
+      },
+      pointingKite() {
+        return `<svg viewBox="0 0 180 96" class="svg-wide" aria-label="Pointing at yellow kite">
+          <circle cx="32" cy="40" r="14" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
+          <circle cx="36" cy="38" r="2" fill="#1E293B"/>
+          <path d="M32 45 Q36 48 40 45" fill="none" stroke="#92400E" stroke-width="1.8"/>
+          <rect x="22" y="54" width="20" height="28" rx="6" fill="#60A5FA" stroke="#1D4ED8" stroke-width="2"/>
+          <line x1="42" y1="58" x2="72" y2="42" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+          <line x1="78" y1="38" x2="104" y2="28" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+          <polygon points="138,10 162,32 138,56 114,32" fill="#FACC15" stroke="#A16207" stroke-width="2.5"/>
+          <line x1="138" y1="10" x2="138" y2="56" stroke="#A16207" stroke-width="1.5"/>
+          <line x1="114" y1="32" x2="162" y2="32" stroke="#A16207" stroke-width="1.5"/>
+          <path d="M138 56 Q148 70 136 80 Q126 88 150 88" fill="none" stroke="#64748B" stroke-width="2"/>
+        </svg>`;
+      },
+      greenSplash() {
+        return `<svg viewBox="0 0 140 96" class="svg-lg" aria-label="Green color">
+          <ellipse cx="70" cy="52" rx="44" ry="30" fill="#22C55E" stroke="#15803D" stroke-width="3"/>
+          <circle cx="34" cy="30" r="10" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+          <circle cx="110" cy="34" r="8" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+          <circle cx="104" cy="74" r="7" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+          <ellipse cx="56" cy="44" rx="12" ry="6" fill="#86EFAC" opacity="0.7"/>
+        </svg>`;
+      },
+      palette() {
+        return `<svg viewBox="0 0 120 96" class="svg-sm" aria-label="Color palette">
+          <path d="M22 52 C18 28 42 14 68 18 C92 22 104 42 98 62 C92 78 72 80 64 70 C58 64 52 78 38 76 C26 74 24 62 22 52 Z" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+          <circle cx="42" cy="36" r="6" fill="#EF4444"/>
+          <circle cx="62" cy="30" r="6" fill="#3B82F6"/>
+          <circle cx="80" cy="40" r="6" fill="#22C55E"/>
+          <circle cx="80" cy="58" r="6" fill="#A855F7"/>
+          <circle cx="40" cy="58" r="7" fill="#FFFFFF" stroke="#92400E" stroke-width="2"/>
+        </svg>`;
+      }
+    };
+
+    // =========================================================================
+    // 2. QUIZ DATA (Total = 100 pts)
+    // =========================================================================
+    const DATA = {
+      s1: [
+        { id: 's1_1', tts: 'Number 1. duck. duck.', script: 'Number 1. /d/, /d/, duck.', prompt: '聽發音，選出字首字母：', options: ['(A) b', '(B) d', '(C) p'], answer: 1, explain: 'duck 的字首發音為 /d/，對應字母 d（注意辨別易混淆的 b / d / p）。' },
+        { id: 's1_2', tts: 'Number 2. cat. cat.', script: 'Number 2. cat, cat.', prompt: '聽發音，選出正確單字：', options: ['(A) ant', '(B) hat', '(C) cat'], answer: 2, explain: 'cat（貓）的字首發音為 /k/。' },
+        { id: 's1_3', tts: 'Number 3. fox. fox.', script: 'Number 3. fox, fox.', prompt: '聽發音，選出正確單字：', options: ['(A) fox', '(B) box', '(C) ox'], answer: 0, explain: 'fox（狐狸）的字首發音為 /f/。' },
+        { id: 's1_4', tts: 'Number 4. fan. fan.', script: 'Number 4. fan, fan.', prompt: '聽發音，選出正確單字：', options: ['(A) van', '(B) fan', '(C) man'], answer: 1, explain: 'fan（電風扇）字首為無聲氣音 /f/，與 van (/v/) 不同。' },
+        { id: 's1_5', tts: 'Number 5. net. net.', script: 'Number 5. net, net.', prompt: '聽發音，選出正確單字：', options: ['(A) jet', '(B) net', '(C) wet'], answer: 1, explain: 'net（網子）字首發音為 /n/。' }
+      ],
+      s2: [
+        {
+          id: 's2_1', tts: "Number 1. I'm eight years old.", script: "Number 1. I'm eight years old.",
+          options: [
+            { label: '(A)', svg: SVG.cake(7, '#F472B6') },
+            { label: '(B)', svg: SVG.cake(8, '#38BDF8') },
+            { label: '(C)', svg: SVG.cake(9, '#A78BFA') }
+          ],
+          answer: 1, explain: "eight 是數字「8」，I'm eight years old. 表示「我八歲」。"
+        },
+        {
+          id: 's2_2', tts: 'Number 2. Look! Boka is happy.', script: 'Number 2. Look! Boka is happy.',
+          options: [
+            { label: '(A)', svg: SVG.face('angry') },
+            { label: '(B)', svg: SVG.face('happy') },
+            { label: '(C)', svg: SVG.face('sad') }
+          ],
+          answer: 1, explain: 'happy 是「開心的」，對應笑臉圖片 (B)。'
+        },
+        {
+          id: 's2_3', tts: "Number 3. It's a purple kite.", script: "Number 3. It's a purple kite.",
+          options: [
+            { label: '(A)', svg: SVG.kite('#3B82F6', '#1D4ED8', 'blue') },
+            { label: '(B)', svg: SVG.kite('#A855F7', '#6B21A8', 'purple') },
+            { label: '(C)', svg: SVG.kite('#FACC15', '#A16207', 'yellow') }
+          ],
+          answer: 1, explain: 'purple 是「紫色的」，kite 是「風箏」，所以選紫色風箏 (B)。'
+        },
+        {
+          id: 's2_4', tts: "Number 4. What's this? It's a robot.", script: "Number 4. A: What's this? B: It's a robot.",
+          options: [
+            { label: '(A)', svg: SVG.robot() },
+            { label: '(B)', svg: SVG.yoyo() },
+            { label: '(C)', svg: SVG.doll() }
+          ],
+          answer: 0, explain: 'robot 是「機器人」，對應圖片 (A)。'
+        },
+        {
+          id: 's2_5', tts: 'Number 5. Are you thirsty? Yes, I am.', script: 'Number 5. A: Are you thirsty? B: Yes, I am.',
+          options: [
+            { label: '(A)', svg: SVG.state('hungry') },
+            { label: '(B)', svg: SVG.state('thirsty') },
+            { label: '(C)', svg: SVG.state('tired') }
+          ],
+          answer: 1, explain: 'thirsty 是「口渴的」，對應想喝水的圖片 (B)。'
+        }
+      ],
+      s3: [
+        { id: 's3_1', tts: "Number 1. What's your name?", script: "Number 1. What's your name?", options: ["(A) I'm nine.", '(B) My name is Kevin.', "(C) It's red."], answer: 1, explain: "What's your name? 詢問姓名，回答 My name is Kevin.。" },
+        { id: 's3_2', tts: 'Number 2. How old are you?', script: 'Number 2. How old are you?', options: ['(A) Yes, I am.', "(B) It's a ball.", "(C) I'm ten years old."], answer: 2, explain: "How old are you? 詢問年齡，回答 I'm ten years old.。" },
+        { id: 's3_3', tts: 'Number 3. Are you hungry?', script: 'Number 3. Are you hungry?', options: ["(A) It's green.", "(B) No, I'm not. I'm tired.", "(C) I'm Amy."], answer: 1, explain: "Are you ...? 是非問句需用 Yes, I am. 或 No, I'm not. 回答。" },
+        { id: 's3_4', tts: 'Number 4. What color is it?', script: 'Number 4. What color is it?', options: ["(A) It's a car.", "(B) It's yellow.", '(C) Yes, it is.'], answer: 1, explain: "What color is it? 詢問顏色，回答 It's yellow.。" },
+        { id: 's3_5', tts: "Number 5. Oops! I'm sorry.", script: "Number 5. Oops! I'm sorry.", options: ["(A) It's OK.", '(B) Merry Christmas!', '(C) Good morning.'], answer: 0, explain: "聽到對方道歉 Oops! I'm sorry. 時，回應 It's OK.（沒關係）。" }
+      ],
+      s4Audio: [
+        { num: 1, tts: "Number 1. What's that? It's a doll.", script: "Number 1. What's that? It's a doll." },
+        { num: 2, tts: "Number 2. It's a blue ball.", script: "Number 2. It's a blue ball." },
+        { num: 3, tts: 'Number 3. Are you sad?', script: 'Number 3. Are you sad?' },
+        { num: 4, tts: "Number 4. It's a big red yo-yo.", script: "Number 4. It's a big red yo-yo." },
+        { num: 5, tts: 'Number 5. Merry Christmas!', script: 'Number 5. Merry Christmas!' }
+      ],
+      s4Cards: [
+        { id: 's4_c1', svg: SVG.ball('#3B82F6', '#1D4ED8'), answer: '2', explain: "第 2 題為 It's a blue ball." },
+        { id: 's4_c2', svg: SVG.christmas(), answer: '5', explain: '第 5 題為 Merry Christmas!' },
+        { id: 's4_c3', svg: SVG.face('sad'), answer: '3', explain: '第 3 題為 Are you sad?' },
+        { id: 's4_c4', svg: SVG.yoyo('#EF4444', '#991B1B'), answer: '4', explain: "第 4 題為 It's a big red yo-yo." },
+        { id: 's4_c5', svg: SVG.doll('#F472B6', '#9D174D'), answer: '1', explain: "第 1 題為 What's that? It's a doll." }
+      ],
+      s5: [
+        { id: 's5_1', type: 'mc', svg: SVG.car('#F472B6', '#9D174D'), question: 'Look at the picture. What color is the car?', options: ["(A) It's blue.", "(B) It's pink.", "(C) It's green."], answer: 1, explain: "圖片是一台粉紅色的車，pink = 粉紅色 → It's pink.。" },
+        { id: 's5_2', type: 'mc', svg: SVG.pointingKite(), question: "Look at the picture. What's that?", options: ["(A) It's a yellow kite.", "(B) It's a yellow ball.", "(C) It's a red kite."], answer: 0, explain: "小朋友指著遠處的黃色風箏 → It's a yellow kite.。" },
+        { id: 's5_3', type: 'mc', svg: SVG.state('hungry'), question: 'Look at the boy. Are you hungry?', options: ['(A) Yes, I am.', "(B) No, I'm not.", "(C) I'm seven."], answer: 0, explain: '圖中男孩想著漢堡表示肚子餓，肯定回答 Yes, I am.。' },
+        { id: 's5_4', type: 'fill', svg: SVG.cake(7, '#FB923C'), question: "A: How old are you?　B: I'm ________.", hint: '看蛋糕上的數字拼出完整單字（提示：s _ _ _ n）', answer: 'seven', explain: '蛋糕上的數字是 7，英文拼寫為 seven。' },
+        { id: 's5_5', type: 'fill', svg: SVG.greenSplash(), question: "A: What color is it?　B: It's ________.", hint: '看圖片顏色拼出完整單字（提示：g _ _ _ n）', answer: 'green', explain: '圖片顏色為綠色，英文拼寫為 green。' },
+        { id: 's5_6', type: 'fill', svg: SVG.robot('#60A5FA', '#1E3A8A'), question: "A: What's this?　B: It's a ________.", hint: '看圖片玩具拼出完整單字（提示：r _ _ _ t）', answer: 'robot', explain: '圖片是機器人，英文拼寫為 robot。' }
+      ],
+      s6Case: [
+        { id: 's6_1', prompt: '請寫出大寫字母 G 的「小寫」：', answer: 'g', explain: '大寫 G 對應的小寫是 g。' },
+        { id: 's6_2', prompt: '請寫出小寫字母 q 的「大寫」：', answer: 'Q', explain: '小寫 q 對應的大寫是 Q。' },
+        { id: 's6_3', prompt: '請寫出大寫字母 R 的「小寫」：', answer: 'r', explain: '大寫 R 對應的小寫是 r。' }
+      ],
+      s6MC: [
+        { id: 's6_4', question: "A: What's your name?　B: ________ Boka.", options: ['(A) I', "(B) I'm", "(C) It's"], answer: 1, explain: "自我介紹用 I'm（= I am），不能漏掉 be 動詞。" },
+        { id: 's6_5', question: "A: How old ________ you?　B: I'm nine.", options: ['(A) am', '(B) is', '(C) are'], answer: 2, explain: '主詞為 you 時，be 動詞搭配 are。' },
+        { id: 's6_6', question: 'A: Are you angry?　B: No, ________.', options: ['(A) I am', "(B) I'm not", "(C) it isn't"], answer: 1, explain: "Are you ...? 的否定簡答固定為 No, I'm not.。" },
+        { id: 's6_7', question: '下列哪一組單字的「第一個字母發音」相同？', options: ['(A) cat / sun', '(B) dog / duck', '(C) pig / box'], answer: 1, explain: 'dog 與 duck 字首皆發 /d/ 音。' },
+        { id: 's6_8', question: '聖誕節時，見到朋友可以說哪一句祝福語？', options: ['(A) Try again.', "(B) Oops! I'm sorry.", '(C) Merry Christmas!'], answer: 2, explain: 'Merry Christmas! 是「聖誕快樂！」；Try again. 是「再試一次」。' }
+      ],
+      s7: [
+        { id: 's7_1', svg: SVG.cake(9, '#F472B6', 'svg-sm'), hint: '詢問年齡（你幾歲？）', tokens: ['old', 'you', 'How', '?', 'are'], answer: ['How', 'old', 'are', 'you', '?'], explain: '正確句型為 How old are you?（注意句首 H 大寫與句尾問號）。' },
+        { id: 's7_2', svg: SVG.state('thirsty', 'svg-sm'), hint: '詢問感受（你口渴嗎？）', tokens: ['thirsty', '?', 'you', 'Are'], answer: ['Are', 'you', 'thirsty', '?'], explain: '正確句型為 Are you thirsty?（Are 放句首形成是非問句）。' },
+        { id: 's7_3', svg: SVG.palette(), hint: '詢問顏色（它是什麼顏色？）', tokens: ['color', 'is', '?', 'it', 'What'], answer: ['What', 'color', 'is', 'it', '?'], explain: '正確句型為 What color is it?。' },
+        { id: 's7_4', svg: SVG.yoyo('#EF4444', '#991B1B', 'svg-sm'), hint: '描述玩具（它是一個紅色溜溜球。）', tokens: ['a', 'yo-yo', '.', "It's", 'red'], answer: ["It's", 'a', 'red', 'yo-yo', '.'], explain: "正確句型為 It's a red yo-yo.（冠詞 a + 顏色 red + 物品 yo-yo）。" }
+      ],
+      s8: [
+        { id: 's8_1', type: 'tf', question: 'Amy is eight years old today.', options: ['T（正確）', 'F（錯誤）'], answer: 1, explain: "文中寫 I'm nine years old today.，Amy 是 9 歲不是 8 歲，故選 F。" },
+        { id: 's8_2', type: 'tf', question: 'Amy is happy today.', options: ['T（正確）', 'F（錯誤）'], answer: 0, explain: "文中寫 I'm very happy!，故選 T。" },
+        { id: 's8_3', type: 'tf', question: "Kevin's gift is a yellow yo-yo.", options: ['T（正確）', 'F（錯誤）'], answer: 0, explain: "卡片寫 From Kevin: It's a yellow yo-yo.，故選 T。" },
+        { id: 's8_4', type: 'mc', question: 'What color is the robot?', options: ['(A) Yellow.', '(B) Blue.', '(C) Pink.'], answer: 1, explain: "卡片寫 From Boka: It's a big blue robot.，機器人是藍色的。" },
+        { id: 's8_5', type: 'mc', question: 'Who gives (送) Amy a doll?', options: ['(A) Kevin.', '(B) Boka.', '(C) Emma.'], answer: 2, explain: "卡片寫 From Emma: It's a pink doll.，送洋娃娃的是 Emma。" }
+      ]
+    };
+
+    // =========================================================================
+    // 3. STATE & TABLET-FRIENDLY SPEECH ENGINE
+    // =========================================================================
+    const state = {
+      answers: {},
+      showScripts: false,
+      speechRate: 0.92,
+      activeBtnId: null,
+      sequenceRunning: false
+    };
+    DATA.s7.forEach(q => { state.answers[q.id] = []; });
+
+    const AUDIO_CLIPS = {};
+    let preferredVoice = null;
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceBanner').classList.remove('hidden');
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices() || [];
+      preferredVoice =
+        voices.find(v => v.lang === 'en-US' && /Samantha|Google US English|Jenny|Aria|Natural/i.test(v.name)) ||
+        voices.find(v => v.lang === 'en-US') ||
+        voices.find(v => v.lang && v.lang.startsWith('en')) ||
+        null;
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    } else {
+      document.getElementById('voiceBanner').classList.remove('hidden');
+    }
+
+    function setSpeechRate(rate) {
+      state.speechRate = rate;
+      document.getElementById('rateNormal').classList.toggle('active', rate >= 0.85);
+      document.getElementById('rateSlow').classList.toggle('active', rate < 0.85);
+    }
+
+    function clearPlayingUI() {
+      if (state.activeBtnId) {
+        const oldBtn = document.getElementById(state.activeBtnId);
+        if (oldBtn) {
+          oldBtn.classList.remove('playing');
+          const lbl = oldBtn.querySelector('.play-label');
+          if (lbl) lbl.textContent = oldBtn.dataset.defaultLabel || '播放';
+        }
+        state.activeBtnId = null;
+      }
+    }
+
+    function stopSpeech() {
+      state.sequenceRunning = false;
+      if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        window.speechSynthesis.cancel();
+      }
+      clearPlayingUI();
+    }
+
+    function testAudio() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceBanner').classList.remove('hidden');
+        return;
+      }
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance("Hello! Let's start the English quiz!");
+      utter.lang = 'en-US';
+      utter.rate = state.speechRate;
+      if (preferredVoice) utter.voice = preferredVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playClipById(btnId) {
+      const text = AUDIO_CLIPS[btnId];
+      if (!text) return;
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceBanner').classList.remove('hidden');
+        return;
+      }
+      const wasSame = state.activeBtnId === btnId;
+      stopSpeech();
+      if (wasSame) return;
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = state.speechRate;
+      if (preferredVoice) utter.voice = preferredVoice;
+
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        state.activeBtnId = btnId;
+        btn.classList.add('playing');
+        const lbl = btn.querySelector('.play-label');
+        if (lbl) lbl.textContent = '播放中...';
+      }
+      utter.onend = () => clearPlayingUI();
+      utter.onerror = () => clearPlayingUI();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playSection(sectionKey) {
+      let items = [];
+      if (sectionKey === 's1') items = DATA.s1.map(q => ({ btnId: 'btn_' + q.id, tts: q.tts }));
+      else if (sectionKey === 's2') items = DATA.s2.map(q => ({ btnId: 'btn_' + q.id, tts: q.tts }));
+      else if (sectionKey === 's3') items = DATA.s3.map(q => ({ btnId: 'btn_' + q.id, tts: q.tts }));
+      else if (sectionKey === 's4') items = DATA.s4Audio.map(a => ({ btnId: 'btn_s4_' + a.num, tts: a.tts }));
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceBanner').classList.remove('hidden');
+        return;
+      }
+      stopSpeech();
+      state.sequenceRunning = true;
+      let idx = 0;
+      function speakNext() {
+        if (!state.sequenceRunning || idx >= items.length) {
+          stopSpeech();
+          return;
+        }
+        const item = items[idx];
+        const utter = new SpeechSynthesisUtterance(item.tts);
+        utter.lang = 'en-US';
+        utter.rate = state.speechRate;
+        if (preferredVoice) utter.voice = preferredVoice;
+        clearPlayingUI();
+        const btn = document.getElementById(item.btnId);
+        if (btn) {
+          state.activeBtnId = item.btnId;
+          btn.classList.add('playing');
+          const lbl = btn.querySelector('.play-label');
+          if (lbl) lbl.textContent = '播放中...';
+        }
+        utter.onend = () => {
+          clearPlayingUI();
+          idx++;
+          if (state.sequenceRunning && idx < items.length) setTimeout(speakNext, 1100);
+          else state.sequenceRunning = false;
+        };
+        utter.onerror = () => stopSpeech();
+        window.speechSynthesis.speak(utter);
+      }
+      speakNext();
+    }
+
+    function playBtnHTML(btnId, ttsText, label) {
+      AUDIO_CLIPS[btnId] = ttsText;
+      return `<button id="${btnId}" type="button" class="play-btn no-print" data-default-label="${label}" onclick="playClipById('${btnId}')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <span class="play-label">${label}</span>
+      </button>`;
+    }
+
+    // =========================================================================
+    // 4. RENDER QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const sc = state.showScripts ? '' : 'hidden';
+      let html = `
+        <div class="part-banner">
+          <span class="part-tag">第一部分</span>
+          <h2 class="part-title">聽力測驗（Listening Test，共 40 分）</h2>
+        </div>
+      `;
+
+      // Section 1
+      html += `
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>一、Listen and Circle 聽音辨字母與自然發音</h3>
+              <p>每題 2 分，共 10 分｜點擊題目旁「播放」按鈕，選出聽到的字母或單字。</p>
+            </div>
+            <button type="button" class="btn btn-soft no-print" onclick="playSection('s1')">▶ 依序播放一大題</button>
+          </div>
+          <div class="q-list">
+            ${DATA.s1.map((q, i) => `
+              <div id="wrap_${q.id}" class="q-item">
+                <div class="q-top">
+                  <span class="q-num">${i + 1}</span>
+                  ${playBtnHTML('btn_' + q.id, q.tts, '播放第 ' + (i + 1) + ' 題')}
+                  <span class="q-prompt">${q.prompt}</span>
+                </div>
+                <div class="script-box ${sc}">🎙️ 朗讀稿：<strong>${q.script}</strong></div>
+                <div class="grid-3">
+                  ${q.options.map((opt, oi) => `<button type="button" id="opt_${q.id}_${oi}" class="opt-btn" onclick="selectOption('${q.id}', ${oi})">${opt}</button>`).join('')}
+                </div>
+                <div id="fb_${q.id}" class="fb hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      // Section 2
+      html += `
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>二、Listen and Look 聽句子選正確圖片（看圖聽力題）</h3>
+              <p>每題 2 分，共 10 分｜點擊播放聽句子，選出最符合內容的圖片。</p>
+            </div>
+            <button type="button" class="btn btn-soft no-print" onclick="playSection('s2')">▶ 依序播放二大題</button>
+          </div>
+          <div class="q-list">
+            ${DATA.s2.map((q, i) => `
+              <div id="wrap_${q.id}" class="q-item">
+                <div class="q-top">
+                  <span class="q-num">${i + 1}</span>
+                  ${playBtnHTML('btn_' + q.id, q.tts, '播放第 ' + (i + 1) + ' 題')}
+                  <span class="q-sub">請聽句子並點選對應圖片</span>
+                </div>
+                <div class="script-box ${sc}">🎙️ 朗讀稿：<strong>${q.script}</strong></div>
+                <div class="grid-3">
+                  ${q.options.map((opt, oi) => `
+                    <button type="button" id="opt_${q.id}_${oi}" class="opt-btn opt-pic" onclick="selectOption('${q.id}', ${oi})">
+                      ${opt.svg}
+                      <span>${opt.label}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="fb_${q.id}" class="fb hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      // Section 3
+      html += `
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>三、Listen and Respond 聽問句選適當回應</h3>
+              <p>每題 2 分，共 10 分｜點擊播放聽問句或日常用語，選出最適當的回答。</p>
+            </div>
+            <button type="button" class="btn btn-soft no-print" onclick="playSection('s3')">▶ 依序播放三大題</button>
+          </div>
+          <div class="q-list">
+            ${DATA.s3.map((q, i) => `
+              <div id="wrap_${q.id}" class="q-item">
+                <div class="q-top">
+                  <span class="q-num">${i + 1}</span>
+                  ${playBtnHTML('btn_' + q.id, q.tts, '播放第 ' + (i + 1) + ' 題')}
+                  <span class="q-sub">選出最適當的回應句</span>
+                </div>
+                <div class="script-box ${sc}">🎙️ 朗讀稿：<strong>${q.script}</strong></div>
+                <div class="grid-3-resp">
+                  ${q.options.map((opt, oi) => `<button type="button" id="opt_${q.id}_${oi}" class="opt-btn left" onclick="selectOption('${q.id}', ${oi})">${opt}</button>`).join('')}
+                </div>
+                <div id="fb_${q.id}" class="fb hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      // Section 4
+      html += `
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>四、Listen and Number 聽句子看圖排順序（1～5）</h3>
+              <p>每題 2 分，共 10 分｜點擊下方「第 1～5 題」播放按鈕，並在對應圖片下方選擇編號 1～5。</p>
+            </div>
+            <button type="button" class="btn btn-soft no-print" onclick="playSection('s4')">▶ 依序播放 1～5 題</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            ${DATA.s4Audio.map(a => playBtnHTML('btn_s4_' + a.num, a.tts, '第 ' + a.num + ' 題')).join('')}
+          </div>
+          <div class="script-box ${sc}" style="margin-bottom:12px;">
+            <strong>🎙️ 第四大題朗讀稿：</strong>
+            ${DATA.s4Audio.map(a => `<div>${a.script}</div>`).join('')}
+          </div>
+          <div class="grid-5">
+            ${DATA.s4Cards.map(card => `
+              <div id="wrap_${card.id}" class="q-item" style="align-items:center;padding:10px;">
+                ${card.svg}
+                <select id="sel_${card.id}" class="num-select" onchange="selectNumber('${card.id}', this.value)">
+                  <option value="">選編號</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+                <div id="fb_${card.id}" class="fb hidden" style="width:100%;text-align:center;"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      // Part 2 Banner
+      html += `
+        <div class="part-banner">
+          <span class="part-tag">第二部分</span>
+          <h2 class="part-title">讀寫與看圖回答混合測驗（共 60 分）</h2>
+        </div>
+      `;
+
+      // Section 5
+      html += `
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>五、Look and Answer 看圖回答問題（選擇 × 拼寫混合）</h3>
+              <p>每題 3 分，共 18 分｜第 1～3 題看圖選答句，第 4～6 題看圖拼寫單字。</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            ${DATA.s5.map((q, i) => `
+              <div id="wrap_${q.id}" class="q-item" style="justify-content:space-between;">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;">
+                      <span class="q-num">${i + 1}</span>
+                      ${q.type === 'mc' ? '看圖選擇' : '看圖拼寫'}
+                    </span>
+                    <span class="q-sub">3 分</span>
+                  </div>
+                  <div class="pic-stage">${q.svg}</div>
+                  <div class="q-prompt">${q.question}</div>
+                </div>
+                ${q.type === 'mc' ? `
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    ${q.options.map((opt, oi) => `<button type="button" id="opt_${q.id}_${oi}" class="opt-btn left" onclick="selectOption('${q.id}', ${oi})">${opt}</button>`).join('')}
+                  </div>
+                ` : `
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <span class="q-sub">${q.hint}</span>
+                    <input id="inp_${q.id}" type="text" class="text-input" autocomplete="off" autocapitalize="none" spellcheck="false"
+                      placeholder="請輸入英文單字..." oninput="setTextAnswer('${q.id}', this.value)" />
+                  </div>
+                `}
+                <div id="fb_${q.id}" class="fb hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      // Section 6
+      html += `
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>六、Read and Write 字母大小寫轉換與文法發音選擇</h3>
+              <p>每題 2 分，共 16 分｜第 1～3 題請注意大小寫；第 4～8 題選出正確選項。</p>
+            </div>
+          </div>
+          <div class="grid-3-resp" style="margin-bottom:14px;">
+            ${DATA.s6Case.map((q, i) => `
+              <div id="wrap_${q.id}" class="q-item">
+                <div class="q-prompt" style="font-size:13px;">${i + 1}. ${q.prompt}</div>
+                <input id="inp_${q.id}" type="text" maxlength="1" class="text-input" style="text-align:center;" autocomplete="off" spellcheck="false"
+                  placeholder="輸入單一字母" oninput="setTextAnswer('${q.id}', this.value)" />
+                <div id="fb_${q.id}" class="fb hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="q-list">
+            ${DATA.s6MC.map((q, i) => `
+              <div id="wrap_${q.id}" class="q-item">
+                <div class="q-prompt">${i + 4}. ${q.question}</div>
+                <div class="grid-3-resp">
+                  ${q.options.map((opt, oi) => `<button type="button" id="opt_${q.id}_${oi}" class="opt-btn left" onclick="selectOption('${q.id}', ${oi})">${opt}</button>`).join('')}
+                </div>
+                <div id="fb_${q.id}" class="fb hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      // Section 7
+      html += `
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>七、Unscramble the Sentences 看圖點擊重組句子</h3>
+              <p>每題 4 分，共 16 分｜依序點擊下方單字卡組成正確句子（點已選字卡可退回）。</p>
+            </div>
+          </div>
+          <div class="q-list">
+            ${DATA.s7.map((q, i) => `
+              <div id="wrap_${q.id}" class="q-item">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="pic-stage" style="padding:6px;">${q.svg}</div>
+                    <div>
+                      <div style="font-size:12px;font-weight:800;color:#2563eb;">第 ${i + 1} 題</div>
+                      <div class="q-prompt">情境提示：${q.hint}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn no-print" style="min-height:34px;padding:4px 10px;font-size:12px;" onclick="clearUnscramble('${q.id}')">重排</button>
+                </div>
+                <div id="slot_${q.id}" class="slot-box"><span class="q-sub">請點擊下方字卡排列句子...</span></div>
+                <div class="word-bank">
+                  ${q.tokens.map((tok, ti) => `<button type="button" id="tok_${q.id}_${ti}" class="tile-btn" onclick="addUnscrambleToken('${q.id}', ${ti})">${tok}</button>`).join('')}
+                </div>
+                <div id="fb_${q.id}" class="fb hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      // Section 8
+      html += `
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>八、Reading Comprehension 108 課綱素養看圖閱讀測驗</h3>
+              <p>每題 2 分，共 10 分｜閱讀 Amy 的生日派對紀錄與禮物圖卡，回答下列問題。</p>
+            </div>
+          </div>
+          <div class="passage-box">
+            <div style="font-size:15px;font-weight:800;margin-bottom:6px;">🎂 Amy's Birthday Party</div>
+            <p style="margin:0 0 12px;font-size:14px;">
+              Hi! My name is <strong>Amy</strong>. I'm <strong>nine</strong> years old today. I'm very <strong>happy</strong>! Look at my birthday gifts:
+            </p>
+            <div class="grid-3-resp">
+              <div class="gift-card">
+                ${SVG.yoyo('#FACC15', '#A16207')}
+                <div style="font-size:12px;font-weight:800;color:#2563eb;margin-top:6px;">From Kevin</div>
+                <div style="font-size:13px;">It's a <strong>yellow yo-yo</strong>.</div>
+              </div>
+              <div class="gift-card">
+                ${SVG.robot('#3B82F6', '#1E3A8A')}
+                <div style="font-size:12px;font-weight:800;color:#2563eb;margin-top:6px;">From Boka</div>
+                <div style="font-size:13px;">It's a <strong>big blue robot</strong>.</div>
+              </div>
+              <div class="gift-card">
+                ${SVG.doll('#F472B6', '#9D174D')}
+                <div style="font-size:12px;font-weight:800;color:#2563eb;margin-top:6px;">From Emma</div>
+                <div style="font-size:13px;">It's a <strong>pink doll</strong>.</div>
+              </div>
+            </div>
+          </div>
+          <div class="q-list">
+            ${DATA.s8.map((q, i) => `
+              <div id="wrap_${q.id}" class="q-item">
+                <div class="q-prompt">${i + 1}. ${q.type === 'tf' ? '【判斷對錯】' : '【選擇題】'} ${q.question}</div>
+                <div class="${q.type === 'tf' ? 'grid-2' : 'grid-3-resp'}">
+                  ${q.options.map((opt, oi) => `<button type="button" id="opt_${q.id}_${oi}" class="opt-btn" onclick="selectOption('${q.id}', ${oi})">${opt}</button>`).join('')}
+                </div>
+                <div id="fb_${q.id}" class="fb hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      document.getElementById('quizContainer').innerHTML = html;
+      updateProgress();
+    }
+
+    // =========================================================================
+    // 5. INTERACTION & GRADING
+    // =========================================================================
+    function selectOption(qId, optIdx) {
+      state.answers[qId] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt_${qId}_${i}`);
+        if (!btn) continue;
+        btn.classList.toggle('selected', i === optIdx);
+      }
+      updateProgress();
+    }
+
+    function selectNumber(cardId, val) {
+      state.answers[cardId] = val;
+      updateProgress();
+    }
+
+    function setTextAnswer(qId, val) {
+      state.answers[qId] = val;
+      updateProgress();
+    }
+
+    function addUnscrambleToken(qId, ti) {
+      const arr = state.answers[qId] || [];
+      if (arr.includes(ti)) return;
+      arr.push(ti);
+      state.answers[qId] = arr;
+      renderUnscramble(qId);
+      updateProgress();
+    }
+
+    function removeUnscrambleToken(qId, pos) {
+      const arr = state.answers[qId] || [];
+      arr.splice(pos, 1);
+      state.answers[qId] = arr;
+      renderUnscramble(qId);
+      updateProgress();
+    }
+
+    function clearUnscramble(qId) {
+      state.answers[qId] = [];
+      renderUnscramble(qId);
+      updateProgress();
+    }
+
+    function renderUnscramble(qId) {
+      const q = DATA.s7.find(x => x.id === qId);
+      const selected = state.answers[qId] || [];
+      const slot = document.getElementById(`slot_${qId}`);
+      slot.innerHTML = selected.length === 0
+        ? '<span class="q-sub">請點擊下方字卡排列句子...</span>'
+        : selected.map((ti, pos) => `<button type="button" class="tile-picked" onclick="removeUnscrambleToken('${qId}', ${pos})">${q.tokens[ti]}</button>`).join('');
+
+      q.tokens.forEach((_, ti) => {
+        const btn = document.getElementById(`tok_${qId}_${ti}`);
+        if (!btn) return;
+        const used = selected.includes(ti);
+        btn.disabled = used;
+        btn.classList.toggle('used', used);
+      });
+    }
+
+    function toggleScripts(force) {
+      state.showScripts = typeof force === 'boolean' ? force : !state.showScripts;
+      document.querySelectorAll('.script-box').forEach(el => el.classList.toggle('hidden', !state.showScripts));
+      document.getElementById('toggleScriptBtn').textContent = state.showScripts ? '隱藏聽力稿' : '顯示聽力稿';
+    }
+
+    function updateProgress() {
+      let done = 0;
+      const mcIds = [...DATA.s1, ...DATA.s2, ...DATA.s3, ...DATA.s5.filter(q => q.type === 'mc'), ...DATA.s6MC, ...DATA.s8].map(q => q.id);
+      mcIds.forEach(id => { if (typeof state.answers[id] === 'number') done++; });
+      DATA.s4Cards.forEach(c => { if (state.answers[c.id]) done++; });
+      const textIds = [...DATA.s5.filter(q => q.type === 'fill'), ...DATA.s6Case].map(q => q.id);
+      textIds.forEach(id => { if ((state.answers[id] || '').trim().length > 0) done++; });
+      DATA.s7.forEach(q => { if ((state.answers[q.id] || []).length === q.tokens.length) done++; });
+
+      const pct = Math.round((done / 43) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `已作答 ${done} / 43 題`;
+    }
+
+    function showFeedback(id, ok, correctText, explain) {
+      const wrap = document.getElementById(`wrap_${id}`);
+      const fb = document.getElementById(`fb_${id}`);
+      if (wrap) {
+        wrap.classList.remove('correct', 'wrong');
+        wrap.classList.add(ok ? 'correct' : 'wrong');
+      }
+      if (!fb) return;
+      fb.classList.remove('hidden');
+      fb.innerHTML = ok
+        ? `<span class="fb-ok">✓ 答對了！</span> <span class="fb-exp">${explain}</span>`
+        : `<div class="fb-no">✗ 正確答案：${correctText}</div><div class="fb-exp">${explain}</div>`;
+    }
+
+    function gradeExam() {
+      stopSpeech();
+      toggleScripts(true);
+      let listening = 0, rw = 0;
+
+      function gradeMC(list, pts, isListening) {
+        list.forEach(q => {
+          const ua = state.answers[q.id];
+          const ok = ua === q.answer;
+          if (ok) { if (isListening) listening += pts; else rw += pts; }
+          for (let i = 0; i < q.options.length; i++) {
+            const btn = document.getElementById(`opt_${q.id}_${i}`);
+            if (!btn) continue;
+            btn.classList.remove('selected', 'correct', 'wrong');
+            if (i === q.answer) btn.classList.add('correct');
+            else if (i === ua && !ok) btn.classList.add('wrong');
+          }
+          const ansText = typeof q.options[q.answer] === 'string' ? q.options[q.answer] : q.options[q.answer].label;
+          showFeedback(q.id, ok, ansText, q.explain);
+        });
+      }
+
+      gradeMC(DATA.s1, 2, true);
+      gradeMC(DATA.s2, 2, true);
+      gradeMC(DATA.s3, 2, true);
+      DATA.s4Cards.forEach(card => {
+        const ok = state.answers[card.id] === card.answer;
+        if (ok) listening += 2;
+        showFeedback(card.id, ok, `編號 ${card.answer}`, card.explain);
+      });
+
+      gradeMC(DATA.s5.filter(q => q.type === 'mc'), 3, false);
+      DATA.s5.filter(q => q.type === 'fill').forEach(q => {
+        const ok = (state.answers[q.id] || '').trim().toLowerCase() === q.answer.toLowerCase();
+        if (ok) rw += 3;
+        showFeedback(q.id, ok, q.answer, q.explain);
+      });
+
+      DATA.s6Case.forEach(q => {
+        const ok = (state.answers[q.id] || '').trim() === q.answer;
+        if (ok) rw += 2;
+        showFeedback(q.id, ok, q.answer, q.explain);
+      });
+      gradeMC(DATA.s6MC, 2, false);
+
+      DATA.s7.forEach(q => {
+        const picked = (state.answers[q.id] || []).map(ti => q.tokens[ti]);
+        const ok = picked.length === q.answer.length && picked.every((t, i) => t === q.answer[i]);
+        if (ok) rw += 4;
+        const ansStr = q.answer.join(' ').replace(/\s+([?.!])/g, '$1');
+        showFeedback(q.id, ok, ansStr, q.explain);
+      });
+
+      gradeMC(DATA.s8, 2, false);
+
+      const total = listening + rw;
+      document.getElementById('totalScoreDisplay').textContent = total;
+      document.getElementById('listeningScoreDisplay').textContent = `${listening} / 40 分`;
+      document.getElementById('rwScoreDisplay').textContent = `${rw} / 60 分`;
+
+      let badge = '📖 再練習一次！', comment = '可以先切換「慢速 0.7x」搭配聽力稿跟著唸，再挑戰一次！';
+      if (total >= 90) { badge = '🌟 超級優秀！'; comment = '太棒了！三年級核心單字、發音與看圖問答都非常熟練！'; }
+      else if (total >= 80) { badge = '👏 表現很棒！'; comment = '已經掌握大部分單元重點，再複習一下答錯的小細節就滿分囉！'; }
+      else if (total >= 60) { badge = '💪 繼續加油！'; comment = '基礎不錯，建議多聽幾次聽力播放並熟悉顏色、數字與玩具單字拼法。'; }
+
+      document.getElementById('scoreBadge').textContent = badge;
+      document.getElementById('scoreComment').textContent = comment;
+      const summary = document.getElementById('scoreSummary');
+      summary.classList.remove('hidden');
+      summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetExam() {
+      stopSpeech();
+      state.answers = {};
+      DATA.s7.forEach(q => { state.answers[q.id] = []; });
+      state.showScripts = false;
+      document.getElementById('toggleScriptBtn').textContent = '顯示聽力稿';
+      document.getElementById('scoreSummary').classList.add('hidden');
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderQuiz();
+  </script>
+
+
+<script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();</script>
+        <script>
+          (function() {
+            function sendInteraction(eventType) {
+              window.parent.postMessage({ type: 'USER_INTERACTION', eventType: eventType }, '*');
+            }
+            document.addEventListener('click', function() { sendInteraction('click'); }, true);
+          })();
+        </script>
+      
+        <script>
+          (function() {
+            var SVG_NS = 'http://www.w3.org/2000/svg';
+            var XLINK_NS = 'http://www.w3.org/1999/xlink';
+
+            function rawHrefOf(el) {
+              if (el.hasAttribute('href')) {
+                return el.getAttribute('href');
+              }
+              if (el.namespaceURI === SVG_NS) {
+                if (el.hasAttribute('xlink:href')) {
+                  return el.getAttribute('xlink:href');
+                }
+                if (typeof el.hasAttributeNS === 'function' && el.hasAttributeNS(XLINK_NS, 'href')) {
+                  return el.getAttributeNS(XLINK_NS, 'href');
+                }
+              }
+              return null;
+            }
+
+            function isTargetLink(node) {
+              if (!node || node.nodeType !== 1 || typeof node.hasAttribute !== 'function') {
+                return false;
+              }
+              var tag = String(node.localName || node.tagName || '').toLowerCase();
+              var isLink = node.namespaceURI === SVG_NS
+                ? tag === 'a'
+                : tag === 'a' || tag === 'area';
+              return isLink && rawHrefOf(node) !== null;
+            }
+
+            function findLink(e) {
+              var path = typeof e.composedPath === 'function' ? e.composedPath() : null;
+              if (path && path.length) {
+                for (var i = 0; i < path.length; i++) {
+                  if (isTargetLink(path[i])) {
+                    return path[i];
+                  }
+                }
+                return null;
+              }
+              var n = e.target;
+              while (n) {
+                if (isTargetLink(n)) {
+                  return n;
+                }
+                n = n.parentElement || n.parentNode || null;
+              }
+              return null;
+            }
+
+            function scrollTopZero() {
+              window.scrollTo(0, 0);
+              if (document.documentElement) {
+                document.documentElement.scrollTop = 0;
+                document.documentElement.scrollLeft = 0;
+              }
+              if (document.body) {
+                document.body.scrollTop = 0;
+                document.body.scrollLeft = 0;
+              }
+            }
+
+            document.addEventListener('click', function(e) {
+              if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                return;
+              }
+              var link = findLink(e);
+              if (!link) {
+                return;
+              }
+              var tgt = (link.getAttribute('target') || '').trim().toLowerCase();
+              if (tgt !== '' && tgt !== '_self') {
+                return;
+              }
+              var rawHref = rawHrefOf(link);
+              var href = (rawHref || '').trim();
+              if (href.charAt(0) !== '#') {
+                return;
+              }
+              // Opaque-origin srcdoc frames resolve relative #fragment links against the
+              // inherited parent URL (hitting X-Frame-Options: SAMEORIGIN), so handle them
+              // in-frame and never let Chromium navigate even when no target exists.
+              e.preventDefault();
+              var frag = href.slice(1);
+              if (frag === '') {
+                scrollTopZero();
+                return;
+              }
+              var decoded = frag;
+              try {
+                decoded = decodeURIComponent(frag);
+              } catch (err) {
+                decoded = frag;
+              }
+              var keys = decoded === frag ? [frag] : [frag, decoded];
+              var root = typeof link.getRootNode === 'function' ? link.getRootNode() : null;
+              var hasScopedRoot = Boolean(root && root !== document && typeof root.getElementById === 'function');
+              var targetEl = null;
+              for (var i = 0; i < keys.length && !targetEl; i++) {
+                var k = keys[i];
+                if (!k) {
+                  continue;
+                }
+                targetEl = (hasScopedRoot && root.getElementById(k)) || document.getElementById(k);
+              }
+              if (!targetEl) {
+                for (var j = 0; j < keys.length && !targetEl; j++) {
+                  var nameKey = keys[j];
+                  if (!nameKey) {
+                    continue;
+                  }
+                  var named = document.getElementsByName(nameKey);
+                  for (var m = 0; m < named.length; m++) {
+                    var cand = named[m];
+                    if (cand.namespaceURI !== SVG_NS && String(cand.localName || cand.tagName || '').toLowerCase() === 'a') {
+                      targetEl = cand;
+                      break;
+                    }
+                  }
+                }
+              }
+              if (targetEl) {
+                targetEl.scrollIntoView();
+                return;
+              }
+              if (decoded.toLowerCase() === 'top') {
+                scrollTopZero();
+              }
+            });
+          })();
+        </script>
+      
+        <script>
+          (function() {
+            var CHORDS = [{"key":"i","ctrl":true,"meta":false}];
+            var MAX_TEXT = 8192;
+            var MAX_RECTS = 128;
+            var CONTEXT = 256;
+            var timer;
+            var hasReportedSelection = false;
+            function toRect(r) {
+              return { left: r.left, top: r.top, width: r.width, height: r.height };
+            }
+            function hasSelection(sel) {
+              return Boolean(sel && sel.rangeCount > 0 && !sel.isCollapsed);
+            }
+            function isIgnored(node) {
+              var p = node.parentElement;
+              while (p && p !== document.body) {
+                var tag = p.tagName;
+                if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return true;
+                p = p.parentElement;
+              }
+              return false;
+            }
+            var BLOCK_TAGS = /^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|DD|DETAILS|DIV|DL|DT|FIELDSET|FIGCAPTION|FIGURE|FOOTER|FORM|H[1-6]|HEADER|LI|MAIN|NAV|OL|P|PRE|SECTION|SUMMARY|TABLE|TBODY|TD|TFOOT|TH|THEAD|TR|UL)$/;
+            function blockOf(node) {
+              var p = node.parentElement;
+              while (p && p !== document.body && !BLOCK_TAGS.test(p.tagName)) {
+                p = p.parentElement;
+              }
+              return p;
+            }
+            function visibleText(node) {
+              return node.nodeType === 3 && !isIgnored(node) ? (node.nodeValue || '') : '';
+            }
+            function seekBefore(w, container, offset) {
+              if (container.nodeType === 1) {
+                if (offset <= 0) {
+                  if (container === document.body) return null;
+                  w.currentNode = container;
+                  return w.previousNode();
+                }
+                if (offset < container.childNodes.length) {
+                  w.currentNode = container.childNodes[offset];
+                  return w.previousNode();
+                }
+                var last = container;
+                while (last.lastChild) last = last.lastChild;
+                w.currentNode = last;
+                return last;
+              }
+              w.currentNode = container;
+              return w.previousNode();
+            }
+            function seekAtOrAfter(w, container, offset) {
+              if (container.nodeType === 1) {
+                if (offset < container.childNodes.length) {
+                  var child = container.childNodes[offset];
+                  w.currentNode = child;
+                  return child;
+                }
+                var last = container;
+                while (last.lastChild) last = last.lastChild;
+                w.currentNode = last;
+                return w.nextNode();
+              }
+              w.currentNode = container;
+              return w.nextNode();
+            }
+            // Visible text only, like the anchor corpus: Range.toString() would
+            // pull in <style>/<script> source, including the scripts injected
+            // at the end of body. Bounded to CONTEXT chars on each side.
+            function selectionContext(range) {
+              var sc = range.startContainer;
+              var ec = range.endContainer;
+              if (!document.body || typeof document.body.contains !== 'function' ||
+                  !sc || !ec || !document.body.contains(sc) || !document.body.contains(ec)) {
+                return { before: '', after: '' };
+              }
+              var before = '';
+              var after = '';
+              var startText = visibleText(sc);
+              if (startText) {
+                var sEnd = Math.min(range.startOffset, startText.length);
+                before = startText.slice(Math.max(0, sEnd - CONTEXT), sEnd);
+              }
+              var endText = visibleText(ec);
+              if (endText) {
+                after = endText.slice(range.endOffset, range.endOffset + CONTEXT);
+              }
+              if (before.length >= CONTEXT && after.length >= CONTEXT) {
+                return { before: before, after: after };
+              }
+              var w = document.createTreeWalker(document.body,
+                  NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+              if (before.length < CONTEXT) {
+                var nextBlock = startText ? blockOf(sc) : null;
+                var hasNext = Boolean(startText);
+                var resolvedNext = hasNext;
+                var sawBreak = false;
+                for (var prev = seekBefore(w, sc, range.startOffset);
+                    prev && prev !== document.body && before.length < CONTEXT;
+                    prev = w.previousNode()) {
+                  if (prev.nodeType === 1) {
+                    if (prev.tagName === 'BR' || prev.tagName === 'HR') sawBreak = true;
+                    continue;
+                  }
+                  var pVal = visibleText(prev);
+                  if (!pVal) continue;
+                  if (!resolvedNext) {
+                    resolvedNext = true;
+                    for (var cur = seekAtOrAfter(w, sc, range.startOffset); cur; cur = w.nextNode()) {
+                      if (cur.nodeType === 1 && (cur.tagName === 'BR' || cur.tagName === 'HR')) {
+                        sawBreak = true;
+                        continue;
+                      }
+                      if (visibleText(cur)) {
+                        nextBlock = blockOf(cur);
+                        hasNext = true;
+                        break;
+                      }
+                    }
+                    w.currentNode = prev;
+                  }
+                  var pBlock = blockOf(prev);
+                  if (hasNext && (sawBreak || pBlock !== nextBlock)) before = '\n' + before;
+                  if (before.length < CONTEXT) before = pVal.slice(-(CONTEXT - before.length)) + before;
+                  nextBlock = pBlock;
+                  hasNext = true;
+                  sawBreak = false;
+                }
+              }
+              if (after.length < CONTEXT) {
+                var prevBlock = endText ? blockOf(ec) : null;
+                var hasPrev = Boolean(endText);
+                var resolvedPrev = hasPrev;
+                for (var next = seekAtOrAfter(w, ec, range.endOffset);
+                    next && after.length < CONTEXT;
+                    next = w.nextNode()) {
+                  if (next.nodeType === 1) {
+                    if (next.tagName === 'BR' || next.tagName === 'HR') prevBlock = next;
+                    continue;
+                  }
+                  var nVal = visibleText(next);
+                  if (!nVal) continue;
+                  if (!resolvedPrev) {
+                    resolvedPrev = true;
+                    for (var back = seekBefore(w, ec, range.endOffset);
+                        back && back !== document.body;
+                        back = w.previousNode()) {
+                      if (back.nodeType === 1 && (back.tagName === 'BR' || back.tagName === 'HR')) {
+                        if (!prevBlock) prevBlock = back;
+                        continue;
+                      }
+                      if (visibleText(back)) {
+                        if (!prevBlock) prevBlock = blockOf(back);
+                        hasPrev = true;
+                        break;
+                      }
+                    }
+                    w.currentNode = next;
+                  }
+                  var nBlock = blockOf(next);
+                  if (hasPrev && nBlock !== prevBlock) after += '\n';
+                  prevBlock = nBlock;
+                  hasPrev = true;
+                  if (after.length < CONTEXT) after += nVal.slice(0, CONTEXT - after.length);
+                }
+              }
+              return { before: before, after: after };
+            }
+            function report() {
+              var sel = window.getSelection();
+              if (!hasSelection(sel)) {
+                if (hasReportedSelection) {
+                  hasReportedSelection = false;
+                  window.parent.postMessage({ type: 'TEXT_SELECTION', text: '' }, '*');
+                }
+                return;
+              }
+              var text = sel.toString();
+              if (text && text.trim() && text.length <= MAX_TEXT) {
+                var range = sel.getRangeAt(0);
+                var lineRects = [];
+                var clientRects = range.getClientRects();
+                for (var i = 0; i < clientRects.length && i < MAX_RECTS; i++) {
+                  lineRects.push(toRect(clientRects[i]));
+                }
+                var context = { before: '', after: '' };
+                try {
+                  context = selectionContext(range);
+                } catch (e) {
+                  // A range endpoint outside body (e.g. in <head>) is not a
+                  // selection we can anchor; report it without context.
+                }
+                hasReportedSelection = true;
+                window.parent.postMessage({ type: 'TEXT_SELECTION', text: text,
+                  rect: toRect(range.getBoundingClientRect()),
+                  rects: lineRects, beforeText: context.before,
+                  afterText: context.after }, '*');
+              } else if (hasReportedSelection) {
+                hasReportedSelection = false;
+                window.parent.postMessage({ type: 'TEXT_SELECTION', text: '' }, '*');
+              }
+            }
+            function scheduleReport(delay) {
+              clearTimeout(timer);
+              // The selection is not final until the event has been processed.
+              timer = setTimeout(report, delay);
+            }
+            document.addEventListener('mouseup', function() { scheduleReport(20); });
+            // Reported rects are frame-viewport relative: re-report a live
+            // selection when any scroller (capture) moves it. rangeCount and
+            // isCollapsed are O(1); toString() would serialize per event.
+            document.addEventListener('scroll', function() {
+              if (hasSelection(window.getSelection())) scheduleReport(50);
+            }, true);
+            // Keyboard selections (Shift+arrows, Ctrl+A) never see a mouseup.
+            document.addEventListener('selectionchange', function() { scheduleReport(100); });
+            function matchesChord(e) {
+              if (!e || typeof e.key !== 'string') return false;
+              // Exact modifiers: Shift/Alt chords and the other of Ctrl/Cmd are
+              // other commands and must keep their selection and default.
+              if (e.shiftKey || e.altKey) return false;
+              var key = e.key.toLowerCase();
+              for (var i = 0; i < CHORDS.length; i++) {
+                var c = CHORDS[i];
+                if (c.key === key && c.ctrl === !!e.ctrlKey && c.meta === !!e.metaKey) {
+                  return true;
+                }
+              }
+              return false;
+            }
+            document.addEventListener('keydown', function(e) {
+              if (matchesChord(e)) {
+                var sel = window.getSelection();
+                if (!hasSelection(sel)) return;
+                var text = sel.toString();
+                if (text && text.trim() && text.length <= MAX_TEXT) {
+                  e.preventDefault();
+                  clearTimeout(timer);
+                  // Post the selection first: messages arrive in order, so the
+                  // parent sees the report before the add and can match them.
+                  report();
+                  window.parent.postMessage({ type: 'TEXT_SELECTION_ADD', text: text }, '*');
+                  sel.removeAllRanges();
+                }
+              }
+            });
+            window.addEventListener('message', function(e) {
+              if (e.data && e.data.type === 'TEXT_SELECTION_CLEAR') {
+                var sel = window.getSelection();
+                if (sel) sel.removeAllRanges();
+              }
+            });
+            var MAX_ANCHORS = 128;
+            var COMMENT_CHORDS = [{"key":"c","code":"","ctrl":false,"meta":false,"alt":false,"shift":false},{"key":"m","code":"","ctrl":true,"meta":false,"alt":true,"shift":false}];
+            var IS_MAC = false;
+            var SHIFTED_SYMBOL_TO_KEY = {"!":"1","@":"2","#":"3","$":"4","%":"5","^":"6","&":"7","*":"8","(":"9",")":"0","_":"-","+":"=","{":"[","}":"]","|":"\\",":":";","\"":"'","\u003c":",",">":".","?":"/","~":"`"};
+            var LOWER_CODE_TO_KEY = {"comma":",","period":".","slash":"/","semicolon":";","quote":"'","bracketleft":"[","bracketright":"]","backslash":"\\","minus":"-","equal":"=","backquote":"`"};
+            var findTextAnchorOffsets = (function(a,b,c){function e(q){return q===32||q>=9&&q<=13||q===160}function f(q){var r="",t=!1;for(let u=
+0;u<q.length;u++)e(q.charCodeAt(u))?(t||(r+=" "),t=!0):(r+=q[u],t=!1);return r}function g(q,r,t,u){if(!r)return-1;for(var v=Math.min(t.length,c)+Math.min(u.length,c),x=-1,y=-1,B=0;B<=q.length-r.length;){B=q.indexOf(r,B);if(B===-1)break;let E=0;for(var D=Math.min(t.length,B,c);E<D&&q.charCodeAt(B-1-E)===t.charCodeAt(t.length-1-E);)E++;D=B+r.length;let F=Math.min(u.length,q.length-D,c),G=0;for(;G<F&&q.charCodeAt(D+G)===u.charCodeAt(G);)G++;E+=G;if(E>y&&(y=E,x=B,E===v))break;B+=1}return x}function k(){if(l)return l;
+var q="",r=[],t=[];for(let u=0;u<a.length;u++){if(e(a.charCodeAt(u))){if(q.length>0&&q.charCodeAt(q.length-1)===32){t[t.length-1]=u;continue}q+=" "}else q+=a[u];r.push(u);t.push(u)}return l={text:q,start:r,end:t}}var l=null,m=[];for(let q=0;q<b.length;q++){var n=b[q],p=g(a,n.text,n.beforeText,n.afterText);if(p!==-1){m.push({start:p,end:p+n.text.length});continue}p=k();let r=f(n.text),t=f(n.beforeText);n=f(n.afterText);let u=g(p.text,r,t,n);u===-1&&r.trim()&&r.trim()!==r&&(r=r.trim(),u=g(p.text,r,
+t,n));m.push(u===-1?null:{start:p.start[u],end:p.end[u+r.length-1]+1})}return m});
+            var anchors = [];
+            var lastAnchorsJson = '';
+            var anchorTimer;
+            var mutationTimer;
+            var lastAnchorReport = 0;
+            var observingAnchors = false;
+            // Visits non-empty visible text nodes in order. sep marks where
+            // Selection.toString() puts a line break before the node: a block
+            // boundary, or a <br>/<hr> (void, so seen as elements).
+            function eachVisibleText(visit) {
+              var walker = document.createTreeWalker(document.body,
+                  NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+              var prevBlock = null;
+              var seen = false;
+              for (var node = walker.nextNode(); node; node = walker.nextNode()) {
+                if (node.nodeType === 1) {
+                  if (node.tagName === 'BR' || node.tagName === 'HR') prevBlock = node;
+                  continue;
+                }
+                var val = isIgnored(node) ? '' : (node.nodeValue || '');
+                if (!val) continue;
+                var block = blockOf(node);
+                var sep = seen && block !== prevBlock;
+                prevBlock = block;
+                seen = true;
+                visit(node, val, sep);
+              }
+            }
+            function resolveAnchors() {
+              var i;
+              for (i = 0; i < anchors.length; i++) anchors[i].range = null;
+              if (!document.body || anchors.length === 0) return;
+              // Concatenated visible text with per-node offsets, so an anchor
+              // spanning element boundaries still matches. Separators map to
+              // no node.
+              var nodes = [];
+              var fullText = '';
+              eachVisibleText(function(node, val, sep) {
+                if (sep) fullText += '\n';
+                nodes.push({ node: node, start: fullText.length, end: fullText.length + val.length });
+                fullText += val;
+              });
+              if (nodes.length === 0) return;
+              // Node position of character charIdx; one landing on a separator
+              // snaps forward (a start) or back (a last character).
+              function findPos(charIdx, isLast) {
+                var lo = 0;
+                var hi = nodes.length - 1;
+                while (lo <= hi) {
+                  var mid = (lo + hi) >> 1;
+                  var entry = nodes[mid];
+                  if (charIdx < entry.start) hi = mid - 1;
+                  else if (charIdx >= entry.end) lo = mid + 1;
+                  else return { node: entry.node, offset: charIdx - entry.start };
+                }
+                var snapped = nodes[isLast ? lo - 1 : lo];
+                if (!snapped) return null;
+                return { node: snapped.node,
+                    offset: isLast ? snapped.end - snapped.start - 1 : 0 };
+              }
+              var found = findTextAnchorOffsets(fullText, anchors, CONTEXT);
+              for (i = 0; i < anchors.length; i++) {
+                if (!found[i]) continue;
+                var startPos = findPos(found[i].start, false);
+                var lastPos = findPos(found[i].end - 1, true);
+                if (!startPos || !lastPos) continue;
+                try {
+                  var r = document.createRange();
+                  r.setStart(startPos.node, startPos.offset);
+                  r.setEnd(lastPos.node, lastPos.offset + 1);
+                  anchors[i].range = r;
+                } catch (e) {
+                  // Invalid range boundaries: leave the anchor unresolved.
+                }
+              }
+            }
+            function reportAnchors() {
+              var list = [];
+              for (var i = 0; i < anchors.length; i++) {
+                var a = anchors[i];
+                var rects = [];
+                if (a.range && a.range.startContainer.isConnected) {
+                  var clientRects = a.range.getClientRects();
+                  for (var j = 0; j < clientRects.length && rects.length < MAX_RECTS; j++) {
+                    var cr = clientRects[j];
+                    if (cr.width > 0 && cr.height > 0) rects.push(toRect(cr));
+                  }
+                }
+                list.push({ id: a.id, rects: rects });
+              }
+              lastAnchorReport = Date.now();
+              var json = JSON.stringify(list);
+              if (json === lastAnchorsJson) return;
+              lastAnchorsJson = json;
+              window.parent.postMessage({ type: 'TEXT_SELECTION_ANCHORS', anchors: list }, '*');
+            }
+            function scheduleAnchors(delay) {
+              clearTimeout(anchorTimer);
+              // Trailing debounce with a 100ms max wait, so highlights keep
+              // tracking during a continuous scroll instead of jumping after.
+              var remaining = 100 - (Date.now() - lastAnchorReport);
+              anchorTimer = setTimeout(reportAnchors, Math.max(0, Math.min(delay, remaining)));
+            }
+            // Whether every quote still sits, unchanged, in the live DOM, so a
+            // mutation elsewhere (a ticking clock, a live chart) needs no full
+            // corpus rebuild. Whitespace-insensitive and conservative.
+            function anchorsIntact() {
+              for (var i = 0; i < anchors.length; i++) {
+                var a = anchors[i];
+                if (!a.range || !a.range.startContainer.isConnected ||
+                    !a.range.endContainer.isConnected ||
+                    a.range.toString().replace(/\s+/g, '') !== a.text.replace(/\s+/g, '')) {
+                  return false;
+                }
+              }
+              return true;
+            }
+            function reanchorSoon() {
+              if (anchors.length === 0) return;
+              clearTimeout(mutationTimer);
+              mutationTimer = setTimeout(function() {
+                if (!anchorsIntact()) resolveAnchors();
+                reportAnchors();
+              }, 150);
+            }
+            // Reported rects are frame-viewport relative, so scrolling any
+            // scroller (capture) and resizing shift them.
+            document.addEventListener('scroll', function() {
+              if (anchors.length > 0) scheduleAnchors(50);
+            }, true);
+            window.addEventListener('resize', function() {
+              if (anchors.length === 0) return;
+              // Same rects can mean different clamping once the pane resizes
+              // (top-aligned content), so the parent needs them again.
+              lastAnchorsJson = '';
+              scheduleAnchors(50);
+            });
+            // Widget scripts rewrite the DOM at will, including replacing
+            // body or injecting styles into head; re-locate anchor text after
+            // mutations settle, only while anchors exist.
+            var mutationObserver = typeof MutationObserver === 'function'
+              ? new MutationObserver(function(records) {
+                  for (var i = 0; i < records.length; i++) {
+                    if (records[i].type !== 'attributes') {
+                      reanchorSoon();
+                      return;
+                    }
+                  }
+                  // Class/style changes move text without changing it: re-report
+                  // rects, no need to re-locate.
+                  if (anchors.length > 0) scheduleAnchors(50);
+                })
+              : null;
+            // Layout can move text without a mutation: images and webfonts
+            // loading, class-driven reflow that resizes the page.
+            document.addEventListener('load', function() {
+              if (anchors.length > 0) scheduleAnchors(50);
+            }, true);
+            var resizeObserver = typeof ResizeObserver === 'function'
+              ? new ResizeObserver(function() {
+                  if (anchors.length > 0) scheduleAnchors(50);
+                })
+              : null;
+            function syncAnchorObservers() {
+              if (anchors.length > 0 && document.documentElement) {
+                if (!observingAnchors) {
+                  observingAnchors = true;
+                  if (mutationObserver) {
+                    mutationObserver.observe(document.documentElement,
+                        { childList: true, subtree: true, characterData: true, attributes: true });
+                  }
+                  if (resizeObserver) resizeObserver.observe(document.documentElement);
+                }
+              } else if (observingAnchors) {
+                observingAnchors = false;
+                if (mutationObserver) mutationObserver.disconnect();
+                if (resizeObserver) resizeObserver.disconnect();
+              }
+            }
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(function() {
+                if (anchors.length > 0) scheduleAnchors(50);
+              });
+            }
+            window.addEventListener('message', function(e) {
+              var data = e.data;
+              if (!data || data.type !== 'RESOLVE_ANCHORS' || !Array.isArray(data.anchors)) return;
+              clearTimeout(anchorTimer);
+              clearTimeout(mutationTimer);
+              anchors = [];
+              for (var i = 0; i < data.anchors.length && anchors.length < MAX_ANCHORS; i++) {
+                var s = data.anchors[i];
+                if (s && typeof s.id === 'string' && typeof s.text === 'string') {
+                  anchors.push({
+                    id: s.id,
+                    text: s.text.slice(0, MAX_TEXT),
+                    beforeText: typeof s.beforeText === 'string' ? s.beforeText.slice(-CONTEXT) : '',
+                    afterText: typeof s.afterText === 'string' ? s.afterText.slice(0, CONTEXT) : '',
+                    range: null
+                  });
+                }
+              }
+              syncAnchorObservers();
+              lastAnchorsJson = '';
+              resolveAnchors();
+              reportAnchors();
+            });
+            function keyFromCode(code) {
+              if (typeof code !== 'string' || !code) return undefined;
+              if (/^Key([A-Z])$/i.test(code)) return code.slice(3).toUpperCase();
+              if (/^Digit([0-9])$/i.test(code)) return code.slice(5);
+              return LOWER_CODE_TO_KEY[code.toLowerCase()];
+            }
+            function parentOrHost(node) {
+              if (!node) return null;
+              if (node.assignedSlot) return node.assignedSlot;
+              if (node.parentElement) return node.parentElement;
+              var root = typeof node.getRootNode === 'function' ? node.getRootNode() : null;
+              return root && root.nodeType === 11 ? root.host : null;
+            }
+            function activeEditableElement() {
+              var el = document.activeElement || null;
+              for (var depth = 0; el && el.shadowRoot && el.shadowRoot.activeElement && depth < 16; depth++) {
+                el = el.shadowRoot.activeElement;
+              }
+              return el;
+            }
+            function isEditableTarget(target) {
+              for (var cur = target; cur; cur = parentOrHost(cur)) {
+                if (cur.nodeType !== 1) continue;
+                var tag = (cur.tagName || '').toUpperCase();
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+                var ce = typeof cur.getAttribute === 'function' ? cur.getAttribute('contenteditable') : null;
+                if (ce !== null) {
+                  var ceNorm = ce.trim().toLowerCase();
+                  if (ceNorm === 'false') return false;
+                  if (ceNorm === '' || ceNorm === 'true' || ceNorm === 'plaintext-only') return true;
+                }
+                if (cur.isContentEditable) return true;
+                var role = typeof cur.getAttribute === 'function'
+                    ? (cur.getAttribute('role') || '').trim().toLowerCase()
+                    : '';
+                if ((role === 'textbox' || role === 'searchbox' || role === 'combobox') &&
+                    cur.getAttribute('aria-readonly') !== 'true') {
+                  return true;
+                }
+              }
+              return false;
+            }
+            document.addEventListener('keydown', function(e) {
+              if (!e || typeof e.key !== 'string') return;
+              if (e.isComposing || e.keyCode === 229 || e.defaultPrevented) return;
+              if (typeof e.getModifierState === 'function' && e.getModifierState('AltGraph')) return;
+              var rawTarget = (typeof e.composedPath === 'function' && e.composedPath()[0]) || e.target;
+              if (isEditableTarget(rawTarget) || isEditableTarget(activeEditableElement())) return;
+              var eventKey = e.key === ' ' ? 'space' : e.key.toLowerCase();
+              var unshiftedEventKey = e.shiftKey && SHIFTED_SYMBOL_TO_KEY[eventKey]
+                  ? SHIFTED_SYMBOL_TO_KEY[eventKey]
+                  : undefined;
+              var codeFallback = IS_MAC && !/^[a-z]$/i.test(e.key) && (e.altKey || e.key === 'Dead')
+                  ? ((keyFromCode(e.code) || '').toLowerCase() || undefined)
+                  : undefined;
+              var matched = false;
+              for (var i = 0; i < COMMENT_CHORDS.length && !matched; i++) {
+                var c = COMMENT_CHORDS[i];
+                if (c.ctrl !== !!e.ctrlKey || c.shift !== !!e.shiftKey ||
+                    c.alt !== !!e.altKey || c.meta !== !!e.metaKey) {
+                  continue;
+                }
+                if (c.key) {
+                  matched = eventKey === c.key || unshiftedEventKey === c.key || codeFallback === c.key;
+                } else if (c.code) {
+                  matched = e.code === c.code;
+                }
+              }
+              if (!matched) return;
+              var sel = window.getSelection();
+              if (!hasSelection(sel)) return;
+              var text = sel.toString();
+              // Oversized selections cannot be reported, so acting on them
+              // would only swallow the key.
+              if (!text || !text.trim() || text.length > MAX_TEXT) return;
+              e.preventDefault();
+              if (e.repeat) return;
+              clearTimeout(timer);
+              // Report first: the parent matches the request to it. The
+              // selection stays; the parent clears it once the box opens.
+              report();
+              window.parent.postMessage({ type: 'TEXT_SELECTION_COMMENT', text: text }, '*');
+            });
+            window.parent.postMessage({ type: 'SELECTION_SCRIPT_READY' }, '*');
+          })();
+        </script>
+      
+        <script>
+          (function() {
+            var STYLE_ATTR = "data-find-highlight";
+            var ALL_HIGHLIGHT = "find-match-highlight";
+            var CURRENT_HIGHLIGHT = "find-match-current";
+            var HIGHLIGHT_CSS = "::highlight(find-match-highlight) { background-color: var(--editor-find-match-background, rgba(234, 179, 8, 0.35)); color: inherit; } ::highlight(find-match-current) { background-color: var(--editor-find-current-background, rgba(249, 115, 22, 0.5)); color: inherit; }";
+            var DEFAULT_MAX_MATCHES = 10000;
+            var MAX_SHORTCUT_TEXT = 8192;
+            var MUTATION_DEBOUNCE_MS = 150;
+            var BLOCK_TAGS = /^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|DD|DETAILS|DIV|DL|DT|FIELDSET|FIGCAPTION|FIGURE|FOOTER|FORM|H[1-6]|HEADER|HR|LI|MAIN|NAV|OL|P|PRE|SECTION|SUMMARY|TABLE|TBODY|TD|TFOOT|TH|THEAD|TR|UL)$/;
+            var nav = (window && window.navigator) ||
+                (typeof navigator !== 'undefined' ? navigator : null);
+            var isMacGuest = Boolean(
+                nav && /Mac|iPhone|iPad|iPod/i.test(nav.platform || nav.userAgent || ''));
+            var activePattern = null;
+            var activeMaxMatches = DEFAULT_MAX_MATCHES;
+            var activeQueryId;
+            var lastFullText = '';
+            var matches = [];
+            var matchRanges = [];
+            var currentMatchIndex = 0;
+            var allHighlight = null;
+            var currentHighlight = null;
+            var mutationObserver = null;
+            var observedBody = null;
+            var mutationTimer;
+
+            function postToParent(payload) {
+              if (window.parent && typeof window.parent.postMessage === 'function') {
+                window.parent.postMessage(payload, '*');
+              }
+            }
+            function postResults(reason, queryId) {
+              var msg = {
+                type: 'FIND_RESULTS',
+                totalMatches: matches.length,
+                currentMatchIndex: currentMatchIndex,
+                reason: reason
+              };
+              if (typeof queryId === 'number') msg.queryId = queryId;
+              postToParent(msg);
+            }
+            function supportsHighlights() {
+              return typeof Highlight === 'function' &&
+                  typeof CSS !== 'undefined' &&
+                  Boolean(CSS && 'highlights' in CSS && CSS.highlights);
+            }
+            function ensureHighlightSetup() {
+              if (!supportsHighlights()) return false;
+              var selector = 'style[' + STYLE_ATTR + ']';
+              var existingStyle = typeof document.querySelector === 'function'
+                  ? document.querySelector(selector) : null;
+              if (!existingStyle && typeof document.createElement === 'function') {
+                // Host theme injection does not forward --editor-find-* tokens,
+                // so the lazy stylesheet embeds concrete rgba fallbacks.
+                var target = document.head || document.documentElement || document.body;
+                if (target && typeof target.appendChild === 'function') {
+                  var styleEl = document.createElement('style');
+                  styleEl.setAttribute(STYLE_ATTR, '');
+                  styleEl.textContent = HIGHLIGHT_CSS;
+                  target.appendChild(styleEl);
+                }
+              }
+              if (!allHighlight || !currentHighlight) {
+                allHighlight = new Highlight();
+                allHighlight.priority = 1;
+                currentHighlight = new Highlight();
+                currentHighlight.priority = 2;
+                CSS.highlights.set(ALL_HIGHLIGHT, allHighlight);
+                CSS.highlights.set(CURRENT_HIGHLIGHT, currentHighlight);
+              }
+              return true;
+            }
+            function clearHighlights() {
+              if (allHighlight) { allHighlight.clear(); allHighlight = null; }
+              if (currentHighlight) { currentHighlight.clear(); currentHighlight = null; }
+              if (supportsHighlights()) {
+                CSS.highlights.delete(ALL_HIGHLIGHT);
+                CSS.highlights.delete(CURRENT_HIGHLIGHT);
+              }
+            }
+            function applyHighlights() {
+              if (!ensureHighlightSetup()) return;
+              allHighlight.clear();
+              currentHighlight.clear();
+              for (var i = 0; i < matchRanges.length; i++) {
+                var r = matchRanges[i];
+                if (!r) continue;
+                if (i === currentMatchIndex) currentHighlight.add(r);
+                else allHighlight.add(r);
+              }
+            }
+            function escapeRegExp(text) {
+              return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+            function compilePattern(searchTerm, options) {
+              if (typeof searchTerm !== 'string' || !searchTerm) return null;
+              var opts = options && typeof options === 'object' ? options : {};
+              var flags = opts.caseSensitive ? 'g' : 'gi';
+              try {
+                if (opts.useRegex) return new RegExp(searchTerm, flags);
+                var boundary = opts.wholeWord ? '\\b' : '';
+                return new RegExp(boundary + escapeRegExp(searchTerm) + boundary, flags);
+              } catch (err) {
+                return null;
+              }
+            }
+            function isClosedDetails(el) {
+              return Boolean(
+                el && el.nodeType === 1 &&
+                (el.tagName || '').toUpperCase() === 'DETAILS' &&
+                typeof el.hasAttribute === 'function' &&
+                !el.hasAttribute('open')
+              );
+            }
+            function isFirstDirectSummary(el, detailsEl) {
+              if ((el.tagName || '').toUpperCase() !== 'SUMMARY') return false;
+              var children = detailsEl.children;
+              if (children) {
+                for (var i = 0; i < children.length; i++) {
+                  if ((children[i].tagName || '').toUpperCase() === 'SUMMARY') {
+                    return children[i] === el;
+                  }
+                }
+              }
+              return false;
+            }
+            function isSubtreeExcluded(el) {
+              if (!el || el.nodeType !== 1) return false;
+              // Uppercase-normalize tagName so inline SVG <style>/<script>
+              // elements (which report lowercase tagName) are excluded too.
+              var tag = (el.tagName || '').toUpperCase();
+              if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' ||
+                  tag === 'TEXTAREA' || tag === 'SELECT') {
+                return true;
+              }
+              if (typeof el.hasAttribute === 'function' &&
+                  (el.hasAttribute('data-find-ignore') || el.hasAttribute('hidden'))) {
+                return true;
+              }
+              // Closed <details> renders only its first direct-child <summary>.
+              var parent = el.parentElement;
+              if (parent && isClosedDetails(parent) && !isFirstDirectSummary(el, parent)) {
+                return true;
+              }
+              if (typeof window.getComputedStyle === 'function') {
+                var style = window.getComputedStyle(el);
+                if (style && style.display === 'none') return true;
+              }
+              return false;
+            }
+            function blockOf(node) {
+              var p = node.parentElement;
+              while (p && p !== document.body &&
+                  !BLOCK_TAGS.test((p.tagName || '').toUpperCase())) {
+                p = p.parentElement;
+              }
+              return p;
+            }
+            function buildCorpus() {
+              var body = document.body;
+              if (!body || isSubtreeExcluded(body) ||
+                  (document.documentElement && isSubtreeExcluded(document.documentElement))) {
+                return { fullText: '', nodes: [] };
+              }
+              var nodes = [];
+              var fullText = '';
+              var prevBlock = null;
+              var seen = false;
+              var walker = document.createTreeWalker(body, 1 | 4, {
+                acceptNode: function(node) {
+                  if (node.nodeType === 1) return isSubtreeExcluded(node) ? 2 : 1;
+                  if (node.nodeType === 3) {
+                    if (!node.nodeValue) return 3;
+                    var parent = node.parentElement;
+                    if (parent && isClosedDetails(parent)) return 3;
+                    // CSS visibility inherits, so checking parentElement skips
+                    // hidden text while keeping visibility:visible descendants.
+                    if (parent && typeof window.getComputedStyle === 'function') {
+                      var pStyle = window.getComputedStyle(parent);
+                      if (pStyle &&
+                          (pStyle.visibility === 'hidden' || pStyle.visibility === 'collapse')) {
+                        return 3;
+                      }
+                    }
+                    return 1;
+                  }
+                  return 3;
+                }
+              });
+              for (var n = walker.nextNode(); n; n = walker.nextNode()) {
+                if (n.nodeType === 1) {
+                  var tag = (n.tagName || '').toUpperCase();
+                  if (tag === 'BR' || tag === 'HR') prevBlock = n;
+                  continue;
+                }
+                var val = n.nodeValue || '';
+                if (!val) continue;
+                var block = blockOf(n);
+                if (seen && block !== prevBlock) fullText += '\n';
+                prevBlock = block;
+                seen = true;
+                nodes.push({ node: n, start: fullText.length, end: fullText.length + val.length });
+                fullText += val;
+              }
+              return { fullText: fullText, nodes: nodes };
+            }
+            function findStartNodeIdx(nodes, startIdx) {
+              var lo = 0, hi = nodes.length;
+              while (lo < hi) {
+                var mid = (lo + hi) >>> 1;
+                if (nodes[mid].end <= startIdx) lo = mid + 1;
+                else hi = mid;
+              }
+              return lo;
+            }
+            function findEndNodeIdx(nodes, endIdx) {
+              var lo = 0, hi = nodes.length;
+              while (lo < hi) {
+                var mid = (lo + hi) >>> 1;
+                if (nodes[mid].start < endIdx) lo = mid + 1;
+                else hi = mid;
+              }
+              return lo - 1;
+            }
+            function scanMatches(corpus, pattern, maxMatches) {
+              var foundMatches = [];
+              var foundRanges = [];
+              var text = corpus.fullText;
+              var nodes = corpus.nodes;
+              if (!text || nodes.length === 0) return { matches: foundMatches, ranges: foundRanges };
+              pattern.lastIndex = 0;
+              var match;
+              while ((match = pattern.exec(text)) !== null) {
+                if (match[0].length === 0) {
+                  if (pattern.lastIndex >= text.length) break;
+                  pattern.lastIndex++;
+                  continue;
+                }
+                var startIdx = match.index;
+                var endIdx = startIdx + match[0].length;
+                var startNodeIdx = findStartNodeIdx(nodes, startIdx);
+                var endNodeIdx = findEndNodeIdx(nodes, endIdx);
+                // Reject matches landing solely on synthetic '\n' block
+                // separators so matches and DOM ranges stay strictly 1:1.
+                if (startNodeIdx < 0 || endNodeIdx < 0 ||
+                    startNodeIdx >= nodes.length || endNodeIdx >= nodes.length ||
+                    startNodeIdx > endNodeIdx) {
+                  continue;
+                }
+                var startEntry = nodes[startNodeIdx];
+                var endEntry = nodes[endNodeIdx];
+                var startOffset = Math.max(0, startIdx - startEntry.start);
+                var endOffset = Math.min(endEntry.end - endEntry.start, endIdx - endEntry.start);
+                if (startNodeIdx === endNodeIdx && startOffset >= endOffset) continue;
+                try {
+                  var range = document.createRange();
+                  range.setStart(startEntry.node, startOffset);
+                  range.setEnd(endEntry.node, endOffset);
+                  foundMatches.push({
+                    startIdx: startIdx,
+                    endIdx: endIdx,
+                    compactText: match[0].replace(/\s+/g, '')
+                  });
+                  foundRanges.push(range);
+                } catch (err) {
+                  continue;
+                }
+                if (foundMatches.length >= maxMatches) break;
+              }
+              return { matches: foundMatches, ranges: foundRanges };
+            }
+            function getScrollParent(node) {
+              if (!node || typeof window.getComputedStyle !== 'function') return null;
+              var el = node.nodeType === 1 ? node : node.parentElement;
+              while (el && el !== document.documentElement) {
+                var style = window.getComputedStyle(el);
+                var overflowY = style ? style.overflowY : '';
+                if ((overflowY === 'auto' || overflowY === 'scroll') &&
+                    el.scrollHeight > el.clientHeight) {
+                  return el;
+                }
+                el = el.parentElement;
+              }
+              return null;
+            }
+            function scrollMatchIntoView(index) {
+              if (index < 0 || index >= matchRanges.length) return;
+              var range = matchRanges[index];
+              if (!range) return;
+              try {
+                var rect = typeof range.getBoundingClientRect === 'function'
+                    ? range.getBoundingClientRect() : null;
+                var scroller = getScrollParent(range.startContainer);
+                if (scroller && rect && typeof scroller.getBoundingClientRect === 'function') {
+                  var containerRect = scroller.getBoundingClientRect();
+                  var pad = Math.min(100, Math.floor(scroller.clientHeight / 3));
+                  var targetTop = Math.max(0, rect.top - containerRect.top + scroller.scrollTop - pad);
+                  if (typeof scroller.scrollTo === 'function') {
+                    try { scroller.scrollTo({ top: targetTop, behavior: 'instant' }); }
+                    catch (err) { scroller.scrollTop = targetTop; }
+                  } else {
+                    scroller.scrollTop = targetTop;
+                  }
+                  return;
+                }
+                if (rect && typeof window.scrollTo === 'function') {
+                  var scrollY = typeof window.scrollY === 'number' ? window.scrollY : (window.pageYOffset || 0);
+                  var scrollX = typeof window.scrollX === 'number' ? window.scrollX : (window.pageXOffset || 0);
+                  var vh = window.innerHeight ||
+                      (document.documentElement && document.documentElement.clientHeight) || 0;
+                  var winPad = vh > 0 ? Math.min(100, Math.floor(vh / 3)) : 100;
+                  var targetY = Math.max(0, rect.top + scrollY - winPad);
+                  try { window.scrollTo({ top: targetY, left: scrollX, behavior: 'instant' }); }
+                  catch (err) { window.scrollTo(scrollX, targetY); }
+                  return;
+                }
+                var parentEl = range.startContainer && range.startContainer.nodeType === 1
+                    ? range.startContainer
+                    : (range.startContainer ? range.startContainer.parentElement : null);
+                if (parentEl && typeof parentEl.scrollIntoView === 'function') {
+                  parentEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                }
+              } catch (err) {
+                // Detached range or unsupported scroll options: ignore safely.
+              }
+            }
+            function isInsideIgnoredMutationTree(node) {
+              var el = node && node.nodeType === 1 ? node : (node ? node.parentElement : null);
+              while (el) {
+                if (typeof el.hasAttribute === 'function' &&
+                    (el.hasAttribute(STYLE_ATTR) || el.hasAttribute('data-find-ignore'))) {
+                  return true;
+                }
+                el = el.parentElement;
+              }
+              return false;
+            }
+            function isIgnoredNodeList(list) {
+              if (!list || list.length === 0) return true;
+              for (var i = 0; i < list.length; i++) {
+                if (!isInsideIgnoredMutationTree(list[i])) return false;
+              }
+              return true;
+            }
+            function isIgnoredMutationRecord(record) {
+              if (!record || isInsideIgnoredMutationTree(record.target)) return true;
+              if (record.type === 'childList') {
+                var added = record.addedNodes;
+                var removed = record.removedNodes;
+                var hasNodes = (added && added.length > 0) || (removed && removed.length > 0);
+                if (hasNodes && isIgnoredNodeList(added) && isIgnoredNodeList(removed)) return true;
+              }
+              return false;
+            }
+            function rangesIntact() {
+              for (var i = 0; i < matchRanges.length; i++) {
+                var r = matchRanges[i];
+                var m = matches[i];
+                // Replacing innerHTML collapses live Ranges onto the surviving
+                // parent element (where isConnected stays true), so check both
+                // Text-node endpoints and non-collapsed text content.
+                if (!r || !m || r.collapsed ||
+                    !r.startContainer || !r.endContainer ||
+                    r.startContainer.nodeType !== 3 ||
+                    r.endContainer.nodeType !== 3 ||
+                    r.startContainer.isConnected === false ||
+                    r.endContainer.isConnected === false ||
+                    r.toString().replace(/\s+/g, '') !== m.compactText) {
+                  return false;
+                }
+              }
+              return true;
+            }
+            function onMutation(records) {
+              if (!activePattern) return;
+              if (records && records.length > 0) {
+                var allIgnored = true;
+                for (var i = 0; i < records.length; i++) {
+                  if (!isIgnoredMutationRecord(records[i])) { allIgnored = false; break; }
+                }
+                if (allIgnored) return;
+              }
+              clearTimeout(mutationTimer);
+              mutationTimer = setTimeout(function() {
+                if (!activePattern) return;
+                var corpus = buildCorpus();
+                var textChanged = corpus.fullText !== lastFullText;
+                if (!textChanged && rangesIntact()) return;
+                lastFullText = corpus.fullText;
+                var prevTotal = matches.length;
+                var prevIndex = currentMatchIndex;
+                var scanned = scanMatches(corpus, activePattern, activeMaxMatches);
+                matches = scanned.matches;
+                matchRanges = scanned.ranges;
+                currentMatchIndex = matches.length === 0
+                    ? 0 : Math.min(Math.max(0, currentMatchIndex), matches.length - 1);
+                applyHighlights();
+                if (textChanged || matches.length !== prevTotal || currentMatchIndex !== prevIndex) {
+                  postResults('mutation', activeQueryId);
+                }
+              }, MUTATION_DEBOUNCE_MS);
+            }
+            function ensureObserver() {
+              if (typeof MutationObserver !== 'function' || !document.body) {
+                disconnectObserver();
+                return;
+              }
+              if (mutationObserver && observedBody === document.body) return;
+              disconnectObserver();
+              mutationObserver = new MutationObserver(onMutation);
+              observedBody = document.body;
+              mutationObserver.observe(document.body, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ['open', 'hidden']
+              });
+            }
+            function disconnectObserver() {
+              clearTimeout(mutationTimer);
+              mutationTimer = undefined;
+              if (mutationObserver) { mutationObserver.disconnect(); mutationObserver = null; }
+              observedBody = null;
+            }
+            function resetFindState() {
+              disconnectObserver();
+              clearHighlights();
+              activePattern = null;
+              activeMaxMatches = DEFAULT_MAX_MATCHES;
+              lastFullText = '';
+              matches = [];
+              matchRanges = [];
+              currentMatchIndex = 0;
+            }
+            function sanitizeMaxMatches(raw) {
+              return typeof raw === 'number' && Number.isFinite(raw) && raw > 0
+                  ? Math.floor(raw) : DEFAULT_MAX_MATCHES;
+            }
+
+            window.addEventListener('message', function(e) {
+              if (!e || e.source !== window.parent || !e.data || typeof e.data !== 'object') return;
+              var data = e.data;
+              if (data.type === 'FIND_QUERY') {
+                var queryId = typeof data.queryId === 'number' ? data.queryId : undefined;
+                var pattern = compilePattern(data.searchTerm, data.options);
+                if (!pattern) {
+                  resetFindState();
+                  activeQueryId = undefined;
+                  postResults('query', queryId);
+                  return;
+                }
+                clearTimeout(mutationTimer);
+                activePattern = pattern;
+                activeMaxMatches = sanitizeMaxMatches(data.maxMatches);
+                activeQueryId = queryId;
+                var corpus = buildCorpus();
+                lastFullText = corpus.fullText;
+                var scanned = scanMatches(corpus, activePattern, activeMaxMatches);
+                matches = scanned.matches;
+                matchRanges = scanned.ranges;
+                currentMatchIndex = 0;
+                applyHighlights();
+                ensureObserver();
+                if (matches.length > 0) scrollMatchIntoView(0);
+                postResults('query', queryId);
+              } else if (data.type === 'FIND_NAVIGATE') {
+                if (matches.length === 0) return;
+                if (data.direction !== 'next' && data.direction !== 'previous') return;
+                var navQueryId = typeof data.queryId === 'number' ? data.queryId : activeQueryId;
+                var prevIndex = currentMatchIndex;
+                var nextIndex = data.direction === 'previous'
+                    ? (prevIndex === 0 ? matches.length - 1 : prevIndex - 1)
+                    : (prevIndex + 1) % matches.length;
+                currentMatchIndex = nextIndex;
+                if (nextIndex !== prevIndex && allHighlight && currentHighlight) {
+                  var prevRange = matchRanges[prevIndex];
+                  var nextRange = matchRanges[nextIndex];
+                  if (prevRange) { currentHighlight.delete(prevRange); allHighlight.add(prevRange); }
+                  if (nextRange) { allHighlight.delete(nextRange); currentHighlight.add(nextRange); }
+                }
+                scrollMatchIntoView(currentMatchIndex);
+                postResults('navigate', navQueryId);
+              } else if (data.type === 'FIND_CLEAR') {
+                var clearQueryId = typeof data.queryId === 'number' ? data.queryId : activeQueryId;
+                resetFindState();
+                activeQueryId = undefined;
+                postResults('clear', clearQueryId);
+              }
+            });
+
+            document.addEventListener('keydown', function(e) {
+              if (!e || e.defaultPrevented || e.isComposing ||
+                  e.keyCode === 229 || e.shiftKey || e.altKey ||
+                  typeof e.key !== 'string' || e.key.toLowerCase() !== 'f') {
+                return;
+              }
+              var hasPlatformMod = isMacGuest
+                  ? (Boolean(e.metaKey) && !e.ctrlKey)
+                  : (Boolean(e.ctrlKey) && !e.metaKey);
+              if (!hasPlatformMod) return;
+              if (typeof e.preventDefault === 'function') e.preventDefault();
+              var selectedText = '';
+              var sel = typeof window.getSelection === 'function' ? window.getSelection() : null;
+              if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+                var raw = sel.toString();
+                if (raw && raw.trim()) {
+                  selectedText = raw.length > MAX_SHORTCUT_TEXT
+                      ? raw.slice(0, MAX_SHORTCUT_TEXT) : raw;
+                }
+              }
+              postToParent({ type: 'FIND_SHORTCUT_OPEN', selectedText: selectedText });
+            });
+
+            postToParent({ type: 'FIND_READY' });
+          })();
+        </script>
+      <script>(function(){var head=document.head;var s=head&&head.querySelector('style[data-host-theme]');window.addEventListener('message',function(event){if(event.source!==window.parent||!event.data||event.data.type!=='THEME_SYNC'||typeof event.data.cssVariables!=='object'||!event.data.cssVariables)return;var vars=event.data.cssVariables;var entries=Object.entries(vars).filter(function(e){return typeof e[0]==='string'&&/^--[a-zA-Z0-9-]+$/.test(e[0])&&typeof e[1]==='string'&&!/[;{}\r\n]|<\/style/i.test(e[1]);});var rootBlock=entries.length?':root { '+entries.map(function(e){return e[0]+': '+e[1]+';';}).join(' ')+' }':'';if(!s&&(true)&&head){var csp=head.querySelector('meta[http-equiv="Content-Security-Policy"]');s=document.createElement('style');s.setAttribute('data-host-theme','');head.insertBefore(s,csp?csp.nextSibling:head.firstChild);}var mode=vars['--theme-type']==='light'?'light':'dark';var other=mode==='light'?'dark':'light';if(s)s.textContent=(rootBlock?rootBlock+' ':'')+"html, body { margin: 0; padding: 0; overflow: hidden; color-scheme: "+mode+"; background-color: transparent; color: var(--foreground, inherit); font-family: var(--font-family, sans-serif); } html { font-size: 16px; } body { font-size: var(--font-size, 14px); } body :is(code, pre, kbd, samp), body .font-mono { font-family: var(--editor-font-family, ui-monospace, monospace); }";var cl=document.documentElement.classList;if(!cl.contains(mode)||cl.contains(other)){cl.remove(other);cl.add(mode);}window.dispatchEvent(new CustomEvent('themechange',{detail:{themeMode:mode,cssVariables:vars}}));});})();</script></body></html>
