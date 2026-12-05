@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruby H6 單字練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful kids' workbook, clear and calm, big targets
+   IDEA: a page of the Hello Ruby book come alive: orange cover, magenta letter endings
+   PICTURE: the quiz card itself, large picture/sound prompt, big answer buttons
+   COLOUR and TYPE: Ruby orange ground band, white card, magenta endings; Fredoka + Noto Sans TC
+   LAYOUT: title band, mode picker, quiz card, word list */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ee,#1d1410);--card:light-dark(#ffffff,#2a1d17);--ink:light-dark(#2b1a10,#fbeee2);--mut:light-dark(#7a5c48,#c9ab95);--or:#ff7a1a;--or2:light-dark(#ffe3c8,#4a2a14);--mag:light-dark(#d6245a,#ff6f9a);--ok:light-dark(#1f8a4c,#5fd38f);--bad:light-dark(#c62828,#ff7b7b);--line:light-dark(#f1d9c2,#4a3428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fredoka","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:"Fredoka",system-ui,sans-serif}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.end{color:var(--mag);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--or);color:#fff}
+.top h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:600}
+.top p{margin:0;font-size:17px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.chip{background:#fff;color:#d6245a;border-radius:99px;padding:4px 14px;font-weight:600;font-size:18px}
+.spd{margin-inline-start:auto;display:flex;gap:6px;align-items:center;font-size:15px}
+.spd button{border:2px solid #fff;background:transparent;color:#fff;border-radius:99px;padding:6px 14px;min-height:40px}
+.spd button[aria-pressed=true]{background:#fff;color:var(--or)}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Hello Ruby H6 · Lesson 4 單字練習</h1>
+  <p>SB p.57–58 字母組合：聽力、看圖回答、漏字與句子填空，共 24 個單字。</p>
+  <div class="chips"><span class="chip">ble</span><span class="chip">dle</span><span class="chip">cle</span><span class="chip">ckle</span><span class="chip">kle</span>
+    <div class="spd">發音速度 <button id="s1" aria-pressed="true">慢速</button><button id="s2" aria-pressed="false">正常</button></div>
+  </div>
+</div></header>
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grp h2{font-size:20px;margin:0 0 8px;font-family:"Noto Sans TC",sans-serif}
+.grp button{display:block;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;min-height:56px}
+.grp button b{display:block;font-size:17px}
+.grp button span{font-size:14px;color:var(--mut)}
+.grp button.on{border-color:var(--or);background:var(--or2)}
+@media(max-width:700px){.modes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-bottom:8px"><div class="wrap modes" id="modes"></div></section>
+
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 0 var(--line)}
+.prog{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:15px;flex-wrap:wrap}
+.bar{height:8px;background:var(--or2);border-radius:9px;margin:8px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.ask{font-size:18px;font-weight:500;margin:0 0 12px;font-family:"Noto Sans TC",sans-serif}
+.prompt{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:18px;text-align:center}
+.pic{width:180px;height:180px;border-radius:24px;background:var(--or2);display:grid;place-items:center}
+.pic svg{width:150px;height:150px}.emo{font-size:104px;line-height:1}
+.spk{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#fff;border:0;border-radius:99px;padding:12px 22px;font-size:18px;min-height:52px}
+.spk.big{padding:22px 34px;font-size:22px}
+.spk svg{width:26px;height:26px}
+.word{font-size:clamp(38px,8vw,60px);letter-spacing:.04em;line-height:1.1}
+.gap{display:inline-block;min-width:2.4em;border-bottom:4px solid var(--mag);color:var(--mag)}
+.sent{font-size:clamp(22px,4vw,30px);line-height:1.4}
+.zh{color:var(--mut);font-size:16px}
+.hint{background:none;border:1px dashed var(--mut);border-radius:99px;padding:6px 14px;font-size:15px;color:var(--mut);min-height:40px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:14px;font-size:24px;min-height:64px;font-family:"Fredoka",sans-serif}
+.opt:hover:not(:disabled){border-color:var(--or)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt:disabled{cursor:default}
+.typ{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.typ input{font:500 26px "Fredoka",sans-serif;padding:10px 16px;border:3px solid var(--line);border-radius:14px;width:min(320px,100%);background:var(--card);color:var(--ink);text-align:center}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:12px 26px;font-size:18px;min-height:56px}
+.lts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;font-size:40px}
+.lts input{width:1.3em;font:600 40px "Fredoka",sans-serif;text-align:center;border:0;border-bottom:4px solid var(--mag);background:var(--or2);color:var(--ink);border-radius:8px 8px 0 0;padding:0}
+.fb{min-height:30px;margin-top:16px;text-align:center;font-size:18px;font-family:"Noto Sans TC",sans-serif}
+.fb .w{font-family:"Fredoka",sans-serif;font-size:28px}
+.fb.good{color:var(--ok)}.fb.badc{color:var(--bad)}
+.fb .w{color:var(--ink)}
+.nx{display:flex;justify-content:center;margin-top:14px}
+.done{text-align:center}.done .sc{font-size:64px;font-weight:600;color:var(--or);line-height:1}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.wl{color:var(--mut);font-size:16px;margin-top:10px}
+@media(max-width:520px){.opts.five{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{font-size:21px}.pic{width:150px;height:150px}.emo{font-size:86px}.lts,.lts input{font-size:32px}}
+</style>
+<section class="band" style="padding-top:12px"><div class="wrap"><div class="card" id="card" aria-live="polite"></div></div></section>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.col h3{margin:0 0 6px;font-size:22px;color:var(--mag)}
+.col button{display:flex;justify-content:space-between;gap:6px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;min-height:44px;text-align:start}
+.col button span{color:var(--mut);font-size:14px;font-family:"Noto Sans TC",sans-serif}
+@media(max-width:820px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h2.t{font-size:24px;margin:0 0 4px}
+</style>
+<section class="band" style="background:var(--or2)"><div class="wrap">
+  <h2 class="t">單字表（點一下聽發音）</h2>
+  <p class="zh" style="margin:0 0 14px">練習前先跟著唸一遍，字尾的紅字就是這課的字母組合。</p>
+  <div class="list" id="list"></div>
+</div></section>
+
+<script>
+{
+const W=[["table","桌子","ble"],["bubble","泡泡","ble"],["cobble","鵝卵石","ble"],["dribble","運球","ble"],["marble","彈珠","ble"],["cable","電纜","ble"],
+["idle","發呆","dle"],["candle","蠟燭","dle"],["cradle","搖籃","dle"],["handle","把手","dle"],["hurdle","跳欄","dle"],["saddle","馬鞍","dle"],
+["bicycle","腳踏車","cle"],["circle","圓圈","cle"],["article","文章","cle"],["icicle","冰柱","cle"],["recycle","回收","cle"],["uncle","叔叔","cle"],
+["buckle","扣皮帶","ckle"],["freckle","雀斑","ckle"],["tickle","搔癢","ckle"],["ankle","腳踝","kle"],["twinkle","閃爍","kle"],["wrinkle","皺紋","kle"]];
+const ZH={},EN={};W.forEach(w=>{ZH[w[0]]=w[1];EN[w[0]]=w[2]});
+const ENDS=["ble","dle","cle","ckle","kle"];
+const EM={bubble:"🫧",cobble:"🪨",dribble:"⛹️",cable:"🔌",idle:"😐💭",candle:"🕯️",cradle:"👶🛏️",handle:"🍳",hurdle:"🏃🚧",saddle:"🐎",bicycle:"🚲",circle:"⭕",article:"📰",recycle:"♻️",uncle:"🧔",tickle:"🪶😆",ankle:"🦶",twinkle:"✨",wrinkle:"👵"};
+const SV={
+table:'<rect x="10" y="30" width="80" height="12" rx="3" fill="#8bc34a"/><rect x="16" y="42" width="7" height="42" fill="#f39c12"/><rect x="77" y="42" width="7" height="42" fill="#f39c12"/><rect x="30" y="42" width="5" height="34" fill="#d9831a"/><rect x="65" y="42" width="5" height="34" fill="#d9831a"/>',
+marble:'<circle cx="30" cy="62" r="15" fill="#3d8bfd"/><circle cx="56" cy="44" r="15" fill="#e53950"/><circle cx="72" cy="70" r="13" fill="#2bb673"/><path d="M22 62q8-8 16 0M48 44q8-8 16 0M65 70q7-7 14 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><circle cx="25" cy="56" r="3" fill="#fff"/><circle cx="51" cy="38" r="3" fill="#fff"/><circle cx="68" cy="65" r="3" fill="#fff"/><rect x="8" y="84" width="84" height="5" rx="2" fill="#9e8c7c"/>',
+icicle:'<rect x="8" y="12" width="84" height="8" rx="3" fill="#cfe8ff"/><path d="M14 20l6 50 6-50zM32 20l5 64 5-64zM50 20l6 44 6-44zM68 20l5 58 5-58zM84 20l4 36 4-36z" fill="#9fd4ff" stroke="#6cb6ef" stroke-width="1.5"/>',
+buckle:'<rect x="4" y="42" width="92" height="18" rx="3" fill="#6d4c3d"/><rect x="38" y="35" width="26" height="32" rx="5" fill="none" stroke="#f2b632" stroke-width="5"/><line x1="40" y1="51" x2="62" y2="51" stroke="#f2b632" stroke-width="4"/><circle cx="78" cy="51" r="2.5" fill="#3b2a22"/><circle cx="88" cy="51" r="2.5" fill="#3b2a22"/>',
+freckle:'<circle cx="50" cy="52" r="36" fill="#f6c99b"/><path d="M16 42q4-30 34-30t34 30q-14-14-34-10t-34 10z" fill="#3b2a22"/><circle cx="37" cy="50" r="4" fill="#3b2a22"/><circle cx="63" cy="50" r="4" fill="#3b2a22"/><path d="M38 70q12 10 24 0" stroke="#c0392b" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#b86b3c"><circle cx="27" cy="60" r="2"/><circle cx="32" cy="64" r="2"/><circle cx="25" cy="66" r="2"/><circle cx="73" cy="60" r="2"/><circle cx="68" cy="64" r="2"/><circle cx="75" cy="66" r="2"/></g>'};
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const S=[["The marble is on the ___.","table","彈珠在桌子上。"],["I can ___ the basketball.","dribble","我會運籃球。"],["I can blow a big ___.","bubble","我會吹一個大泡泡。"],["The old street has ___ stones.","cobble","這條老街鋪著鵝卵石。"],["I have a red ___.","marble","我有一顆紅色的彈珠。"],["Plug in the ___.","cable","把電纜插上。"],["Don't be ___. Do your homework!","idle","不要發呆，去寫功課！"],["There is a ___ on the table.","candle","桌上有一根蠟燭。"],["The baby is in the ___.","cradle","寶寶在搖籃裡。"],["Hold the ___.","handle","握住把手。"],["He jumps over the ___.","hurdle","他跳過跨欄。"],["Put the ___ on the horse.","saddle","把馬鞍放到馬背上。"],["My uncle rides a ___.","bicycle","我叔叔騎腳踏車。"],["Draw a ___.","circle","畫一個圓圈。"],["I read an ___ in the newspaper.","article","我在報紙上讀了一篇文章。"],["The ___ is long and cold.","icicle","冰柱又長又冰。"],["We ___ paper.","recycle","我們回收紙張。"],["My ___ is my dad's brother.","uncle","叔叔是爸爸的兄弟。"],["___ your seat belt.","buckle","扣好你的安全帶。"],["She has ___s on her face.","freckle","她臉上有雀斑。"],["Don't ___ me!","tickle","不要搔我癢！"],["I hurt my ___.","ankle","我扭傷了腳踝。"],["The stars ___ at night.","twinkle","星星在夜晚閃爍。"],["Grandma has ___s on her face.","wrinkle","奶奶臉上有皺紋。"]];
+
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=W.map(w=>w[0]);
+const col=w=>{const e=EN[w];return w.slice(0,-e.length)+'<span class="end">'+e+'</span>'};
+const pic=w=>SV[w]?'<svg viewBox="0 0 100 100" aria-hidden="true">'+SV[w]+'</svg>':'<span class="emo">'+EM[w]+'</span>';
+function opts4(ans){const same=sh(words.filter(w=>w!==ans&&EN[w]===EN[ans])).slice(0,1);const rest=sh(words.filter(w=>w!==ans&&!same.includes(w))).slice(0,3-same.length);return sh([ans,...same,...rest])}
+const full=(s,w)=>{let t=s.replace("___",w);return t[0].toUpperCase()+t.slice(1)};
+
+let rate=0.75;
+function say(t){try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate;const v=ss.getVoices().find(v=>/en[-_]US/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
+try{speechSynthesis.getVoices()}catch(e){}
+$("s1").onclick=()=>{rate=0.75;$("s1").setAttribute("aria-pressed","true");$("s2").setAttribute("aria-pressed","false")};
+$("s2").onclick=()=>{rate=1;$("s2").setAttribute("aria-pressed","true");$("s1").setAttribute("aria-pressed","false")};
+
+const M={
+listen:{g:"聽力",t:"聽音選字",d:"聽發音，選出正確單字",n:10,make:w=>({k:"pick",w,say:w,ask:"聽一聽，是哪個單字？",o:opts4(w)})},
+dict:{g:"聽力",t:"聽寫拼字",d:"聽發音，自己拼出來",n:8,make:w=>({k:"type",w,say:w,ask:"聽一聽，把單字拼出來："})},
+picpick:{g:"看圖回答",t:"看圖選字",d:"看圖片，選出對的英文",n:10,make:w=>({k:"pick",w,pic:1,ask:"這張圖是哪個單字？",o:opts4(w)})},
+pictype:{g:"看圖回答",t:"看圖拼字",d:"看圖片，寫出英文單字",n:8,make:w=>({k:"type",w,pic:1,ask:"看圖寫出英文單字："})},
+end:{g:"漏字練習",t:"選出字尾",d:"ble / dle / cle / ckle / kle",n:12,make:w=>({k:"end",w,ask:"缺的是哪一組字母？",o:ENDS})},
+gaps:{g:"漏字練習",t:"補上缺字母",d:"把空格的字母填進去",n:10,make:w=>{const k=w.length>=7?3:2;const idx=sh([...Array(w.length).keys()].slice(1)).slice(0,k);return{k:"gaps",w,idx,ask:"把缺少的字母補上："}}},
+sent:{g:"漏字練習",t:"句子填空",d:"選出放進句子的單字",n:10,make:null}
+};
+$("modes").innerHTML=["聽力","看圖回答","漏字練習"].map(g=>'<div class="grp"><h2>'+g+'</h2>'+Object.keys(M).filter(k=>M[k].g===g).map(k=>'<button data-m="'+k+'" id="m-'+k+'"><b>'+M[k].t+'</b><span>'+M[k].d+'</span></button>').join("")+'</div>').join("");
+
+let Q=[],qi=0,sc=0,wrong=[],cur="listen",locked=false;
+function gen(m){if(m==="sent")return sh(S).slice(0,M.sent.n).map(s=>({k:"pick",w:s[1],sent:s,ask:"選出正確的單字填進句子：",o:opts4(s[1])}));return sh(words).slice(0,M[m].n).map(M[m].make)}
+function start(m,list){cur=m;Q=list||gen(m);qi=0;sc=0;wrong=[];document.querySelectorAll(".grp button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));show()}
+$("modes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;start(b.dataset.m);$("card").scrollIntoView({behavior:"smooth",block:"start"})});
+
+function show(){
+  const c=$("card");if(qi>=Q.length)return done();
+  const q=Q[qi];locked=false;
+  let p="";
+  if(q.say)p+='<button class="spk big" data-say="'+q.w+'">'+SPK+'播放 / 再聽一次</button>';
+  if(q.pic)p+='<div class="pic" role="img" aria-label="picture">'+pic(q.w)+'</div><button class="hint" data-hint>看中文提示</button><div class="zh" id="hz" hidden>'+ZH[q.w]+'</div>';
+  if(q.k==="end")p+='<div class="word en">'+q.w.slice(0,-EN[q.w].length)+'<span class="gap">?</span></div><div class="zh">'+ZH[q.w]+'</div>';
+  if(q.sent)p+='<div class="sent en">'+q.sent[0].replace("___",'<span class="gap">&nbsp;</span>')+'</div><div class="zh">'+q.sent[2]+'</div>';
+  if(q.k==="gaps")p+='<div class="lts en">'+[...q.w].map((ch,i)=>q.idx.includes(i)?'<input maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="letter '+(i+1)+'">':'<span>'+ch+'</span>').join("")+'</div><div class="zh">'+ZH[q.w]+'</div><button class="hint" data-say="'+q.w+'">聽發音提示</button>';
+  let a="";
+  if(q.k==="pick"||q.k==="end")a='<div class="opts'+(q.k==="end"?" five":"")+'">'+q.o.map(o=>'<button class="opt" data-o="'+o+'">'+o+'</button>').join("")+'</div>';
+  if(q.k==="type")a='<form class="typ" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here" aria-label="answer"><button class="go">確認</button></form>';
+  if(q.k==="gaps")a='<div class="typ"><button class="go" id="gc">確認</button></div>';
+  c.innerHTML='<div class="prog"><span>'+M[cur].t+' · 第 '+(qi+1)+' / '+Q.length+' 題</span><span>答對 '+sc+' 題</span></div><div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><p class="ask">'+q.ask+'</p><div class="prompt">'+p+'</div>'+a+'<div class="fb" id="fb"></div><div class="nx" id="nx"></div>';
+  if(q.say)say(q.w);
+  const ti=$("ti");if(ti&&!q.say)ti.focus();
+  const ins=[...c.querySelectorAll(".lts input")];
+  ins.forEach((el,i)=>{el.addEventListener("input",()=>{if(el.value&&ins[i+1])ins[i+1].focus()});el.addEventListener("keydown",e=>{if(e.key==="Enter")check(ins.map(x=>x.value).join(""))})});
+  if(ins[0])ins[0].focus();
+  if($("tf"))$("tf").onsubmit=e=>{e.preventDefault();check($("ti").value)};
+  if($("gc"))$("gc").onclick=()=>check(ins.map(x=>x.value).join(""));
+}
+$("card").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.say){say(t.dataset.say);return}
+  if(t.hasAttribute("data-hint")){$("hz").hidden=false;t.hidden=true;return}
+  if(t.dataset.o&&!locked){const q=Q[qi];const right=q.k==="end"?EN[q.w]:q.w;
+    document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.o===right)b.classList.add("ok")});
+    if(t.dataset.o!==right)t.classList.add("no");
+    check(t.dataset.o===right?"__ok":"__no");return}
+  if(t.id==="next"){qi++;show();return}
+  if(t.dataset.act==="again")start(cur);
+  if(t.dataset.act==="wrong")start(cur,sh(wrong));
+});
+function check(v){
+  if(locked)return;const q=Q[qi];
+  let ok;
+  if(v==="__ok")ok=true;else if(v==="__no")ok=false;
+  else if(q.k==="gaps"){ok=v.toLowerCase()===q.idx.slice().sort((a,b)=>a-b).map(i=>q.w[i]).join("");document.querySelectorAll(".lts input").forEach(x=>x.disabled=true)}
+  else{if(!v.trim())return;ok=v.trim().toLowerCase()===q.w;$("ti").disabled=true}
+  locked=true;if(ok)sc++;else wrong.push(q);
+  const fb=$("fb");fb.className="fb "+(ok?"good":"badc");
+  const line=q.sent?'<div class="en" style="font-size:20px;color:var(--ink)">'+full(q.sent[0],q.w)+'</div>':"";
+  fb.innerHTML=(ok?"答對了！":"再看一次正確答案：")+'<div class="w">'+col(q.w)+' <span class="zh">'+ZH[q.w]+'</span></div>'+line;
+  $("nx").innerHTML='<button class="spk" data-say="'+(q.sent?full(q.sent[0],q.w).replace(/"/g,""):q.w)+'">'+SPK+'聽'+(q.sent?"整句":"單字")+'</button>&nbsp;<button class="go" id="next">'+(qi+1<Q.length?"下一題":"看成績")+'</button>';
+  say(q.sent?full(q.sent[0],q.w):q.w);
+  $("next").focus({preventScroll:true});
+}
+function done(){
+  const n=Q.length,pct=Math.round(sc/n*100);
+  const msg=pct===100?"全部答對，太棒了！":pct>=80?"很厲害！把錯的再練一次就完美了。":pct>=60?"不錯喔，錯的字多唸幾次。":"先回單字表聽一聽、唸一唸，再來挑戰！";
+  $("card").innerHTML='<div class="done"><p class="ask">'+M[cur].t+' 完成</p><div class="sc">'+sc+' / '+n+'</div><p>'+msg+'</p>'+(wrong.length?'<div class="wl">要再練的字：<span class="en">'+[...new Set(wrong.map(q=>q.w))].map(col).join("、")+'</span></div>':"")+'<div class="row"><button class="go" data-act="again">換一組題目再練</button>'+(wrong.length?'<button class="spk" data-act="wrong">只練錯的 '+wrong.length+' 題</button>':"")+'</div></div>';
+}
+$("list").innerHTML=ENDS.map(e=>'<div class="col"><h3 class="en">'+e+'</h3>'+W.filter(w=>w[2]===e).map(w=>'<button data-w="'+w[0]+'"><b class="en" style="font-weight:500">'+col(w[0])+'</b><span>'+w[1]+'</span></button>').join("")+'</div>').join("");
+$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(b)say(b.dataset.w)});
+
+/* open mid-use, waiting for a tap so sound can play */
+document.querySelector("#m-listen").classList.add("on");
+$("card").innerHTML='<div class="done"><p class="ask">準備好了嗎？</p><p>從上面選一種練習，或直接開始「聽音選字」。記得打開聲音。</p><div class="row"><button class="go" id="st">開始聽音選字</button></div></div>';
+$("st").onclick=()=>start("listen");
+}
+</script>
+</body>
+</html>
